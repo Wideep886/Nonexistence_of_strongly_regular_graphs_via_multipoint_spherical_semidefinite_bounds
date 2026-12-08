@@ -9,7 +9,7 @@
 | 修訂稿 | [PDF](paper/Nonexistence_of_strongly_regular_graphs_via_multipoint_spherical_semidefinite_bounds_v2.pdf) · [LaTeX](paper/Nonexistence_of_strongly_regular_graphs_via_multipoint_spherical_semidefinite_bounds_v2.tex) |
 | 四組排除與五點證書範例 | [證書說明 PDF](certificates/certificate_guide.pdf) · [LaTeX](certificates/certificate_guide.tex) · [精確驗證程式](certificates/verify.py) · [有理數證書](certificates/data/) |
 | 正文表 1 的十二組 Koolen–Gebremichel 候選 | [CSV](reproduction/table1.csv) · [程式輸入及界值](certificates/table1.json) |
-| 附錄 B 使用的 Brouwer 完整表，至 1,300 個頂點 | [PDF](reproduction/brouwer_h2_h6.pdf) · [CSV](reproduction/brouwer_h2_h6.csv) · [表格範圍與欄位說明](reproduction/README.md) |
+| 附錄 B 使用的 Brouwer 完整表，至 1,300 個頂點 | [PDF](reproduction/brouwer_h2_h6.pdf) · [CSV](reproduction/brouwer_h2_h6.csv) · [表格範圍與欄位說明](reproduction/README.md) · [逐列證書與驗證](reproduction/brouwer_witnesses/) |
 | 2026 年 9 月 29 日的 arXiv 首版 | [原稿 PDF](arxiv_v1/paper/2609.37901v1.pdf) · [首版程式與驗證說明](arxiv_v1/README_zh-TW.md) · [封存來源](arxiv_v1/ARCHIVE.md) |
 
 ## 為什麼改寫模型？

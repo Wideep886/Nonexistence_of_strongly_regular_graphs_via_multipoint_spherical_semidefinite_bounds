@@ -94,7 +94,7 @@ Hence an upper bound on $A(n;\{a,b\})$ smaller than $v$ rules out the graph.
 
 The linear programming bound of Delsarte, Goethals and Seidel \cite{DGS77} uses Gegenbauer
 positivity to constrain the distribution of inner products. For the pair distributions prescribed
-by strongly regular graph parameters, substitution into the Krein formulas \cite[Section~1.3.4]{BvM22}
+by primitive strongly regular graph parameters, substitution into the Krein formulas \cite[Section~1.3.4]{BvM22}
 shows that the two Krein conditions are equivalent to the degree-three Gegenbauer
 inequalities in the two nonprincipal eigenspace embeddings. Multipoint semidefinite
 constraints additionally test whether the pair distribution extends to counts of triangles and
@@ -112,8 +112,7 @@ formulation using finite inner-product labels.
 
 Our first aim is to exclude strongly regular graph parameters using only the associated
 spherical two-distance problem, even when the Krein conditions and the standard absolute
-bounds are satisfied. To the best of our knowledge, no new nonexistence result under these
-conditions had previously been obtained solely from multipoint spherical cardinality bounds.
+bounds are satisfied.
 The following theorem answers the strongly regular graph part of Question~5.5 of Kao and Yu
 \cite{KY22}.
 \begin{theorem}\label{thm:nonexistence}
@@ -153,7 +152,7 @@ weights on the possible inner-product labels. The corresponding matrix orders ar
 where $k$ is the Gegenbauer degree. Numerical difficulties in our early implementations
 led us to incorporate the finite-label weights of Kao and Yu into the framework and
 code of de Laat et al. This approach underlies the first version of this paper.
-Appendix~\ref{sec:verification} describes the computations.
+\ref{sec:verification} describes the computations.
 
 In the present formulation, the variables are the counts $N_P$ of complete
 configurations $P$. For each reference configuration $H$ and
@@ -163,11 +162,15 @@ Gegenbauer degree $k$, the constraints take the form
 \]
 where each coefficient matrix is computed by selecting copies of $H$ within $P$. In the graph
 interpretation, $N_P$ counts labelled copies of the induced subgraph of type $P$.
-The computed bounds agreed on the cases tested in all three formulations.
+This formulation reproduces all sixty integer upper bounds reported in the first
+version for the twelve parameter sets in Table~\ref{tab:main-bounds}.
 
 Section~\ref{sec:analytic} uses the three-point SDP to study when a few constraints
 determine its value. The embedding in the eigenspace of the larger nonprincipal
-eigenvalue gives $2a=3b-1$ when the smallest eigenvalue is $-3$. Following Okuda
+eigenvalue gives $2a=3b-1$ when the smallest eigenvalue is $-3$.
+Thus the ratio of the squared short and long chord lengths is
+$(1-b)/(1-a)=2/3$, corresponding to the Larman--Rogers--Seidel integer $3$
+\cite{LRS77}. Following Okuda
 and Yu \cite{OY16}, we combine a degree-zero count inequality with a weighted cubic
 kernel. For the parameters in Theorem~\ref{thm:constant-cubic}, this gives an explicit
 upper bound and forces a single candidate distribution at equality.
@@ -176,15 +179,14 @@ is feasible in every degree. Corollary~\ref{cor:geometric-gap} compares the resu
 SDP value with the geometric maximum along one family of inner products.
 
 Section~\ref{sec:kernels} derives the matrix inequalities, and Section~\ref{sec:programs} presents the primal and dual
-programs. Section~\ref{sec:applications} proves the nonexistence results and develops the analytic three-point bounds. Appendix~\ref{app:certificates} describes the construction and exact verification
-of the certificates. Appendix~\ref{app:excluded-rows} lists the $292$ excluded parameter rows in Brouwer's table
-snapshot. The accompanying
-\href{https://github.com/Wideep886/Nonexistence_of_strongly_regular_graphs_via_multipoint_spherical_semidefinite_bounds}{repository}
+programs. Section~\ref{sec:applications} proves the nonexistence results and develops the analytic three-point bounds. \ref{app:certificates} describes the construction and exact verification
+of the certificates. \ref{app:excluded-rows} lists the $292$ excluded parameter rows in Brouwer's table
+snapshot. The repository listed in \ref{sec:verification}
 contains the complete two- through six-point table for the snapshot studied in
-Appendix~\ref{app:excluded-rows}, the certificates for Table~\ref{tab:main-bounds}
+\ref{app:excluded-rows}, the certificates for Table~\ref{tab:main-bounds}
 and their verification code.
 
-\paragraph{Subsequent developments.}
+\paragraph{Subsequent developments}
 The \href{https://arxiv.org/abs/2609.37901v1}{first version of this paper}, posted on arXiv in September 2026,
 contained the four exclusions in Theorem~\ref{thm:nonexistence}.
 During the revision of this paper, Liao, Wang, Yu and Cai \cite{LWYC26}
@@ -308,7 +310,7 @@ Gegenbauer kernel, and the assertion is his positivity theorem
 \cite[Theorem~3.1]{M14}.
 \end{proof}
 
-\paragraph{Polynomial weights.}
+\paragraph{Polynomial weights}
 For any weights $w_x\in\R$, Proposition~\ref{prop:musin} gives
 \begin{equation}\label{eq:weighted-positivity}
  \sum_{x,y\in X}w_xw_yQ_k^{n,m}(H;x,y)\ge0.
@@ -350,7 +352,7 @@ forms have orders $2^m+1$ at $k=0$ and $2^m$ at $k\ge1$, independent
 of $\ell$. We now express the weighted sum in \eqref{eq:weighted-positivity}
 in terms of configuration counts.
 
-\paragraph{Configuration counts.}
+\paragraph{Configuration counts}
 Assume now that $X\subseteq S^{n-1}$ has $\langle x,y\rangle\in\{a,b\}$
 for distinct $x,y$, where $-1\le a<b<1$. An ordered configuration
 $P=(p_1,\ldots,p_r)$ consists of distinct unit vectors with these prescribed
@@ -399,7 +401,7 @@ The label of $p_i$ is read directly from $G_P$:
  \qquad i\in[r].
 \]
 
-\paragraph{Configuration coefficient matrices.}
+\paragraph{Configuration coefficient matrices}
 At degree zero the reference weights enter through their sum, while at
 positive degree their kernel terms vanish. List the exterior labels in
 lexicographic order with $a<b$, and put
@@ -560,7 +562,7 @@ entry:
 For actual normalized counts, \eqref{eq:count-quadratic} gives
 $f_k^\top M_k^H(y)f_k=S(H,k,f)/|X|\ge0$ for every weight $f$ and nonempty reference $H$.
 
-\paragraph{Primal SDP.}
+\paragraph{Primal SDP}
 The scalar constraint below uses the empty reference. For each nonempty
 reference $H$ of order $m$, the following two matrix sums have orders
 $2^m+1$ and $2^m$, respectively. Their coefficient matrices are given
@@ -586,8 +588,8 @@ Write $U_h^{(d)}(n;a,b)$ for this supremum, allowing $+\infty$ if the objective
 is unbounded. We use $d=\infty$ for the program imposing the constraints in
 every degree. The block orders depend on the reference size $m$.
 
-\paragraph{Dual SDP.}
-The dual searches for $\alpha\in\R$ and a positive semidefinite matrix
+\paragraph{Dual SDP}
+For a finite degree cutoff $d$, the dual searches for $\alpha\in\R$ and a positive semidefinite matrix
 for every reference and degree. For the empty reference, put
 \[
  Z^{\varnothing,k}:=[z^{\varnothing,k}]\in\R^{1\times1},
@@ -687,13 +689,11 @@ normalized count $y_P\ge0$ and sum over $P$. Interchanging the finite sums
 gives the pairings of $\sum_{P\in\mathcal P_h}y_PC_{H,k}(P)$ with
 $Z^{H,k}$, each nonnegative because both matrices are positive
 semidefinite. Using $y_{P_1}=1$ and \eqref{eq:pair-objective} gives
-\[
- \begin{aligned}
+\begin{align*}
  0&\le\sum_H\sum_{k=0}^d
  \left\langle\sum_{P\in\mathcal P_h}y_PC_{H,k}(P),Z^{H,k}\right\rangle\\
  &\le\alpha-1-y_{P_2(a)}-y_{P_2(b)}=\alpha-|X|.\qedhere
- \end{aligned}
-\]
+\end{align*}
 \end{proof}
 
 \section{Nonexistence results and analytic three-point bounds}\label{sec:applications}
@@ -810,7 +810,7 @@ under which this distribution satisfies the constraints in every degree, and use
 one family of inner products to measure the gap between the SDP value and the
 geometric maximum.
 
-\paragraph{The three-point program.}
+\paragraph{The three-point program}
 Specialize \eqref{eq:primal} to $h=3$, initially with arbitrary $n\ge3$
 and $-1<a<b<1$. The singleton count is $y_{P_1}=1$. Write $x_t=y_{P_2(t)}$ for the pair count at
 $t\in\{a,b\}$, and $u_i=y_{P_3^{(i)}}$ for the triangle count with exactly $i$
@@ -858,7 +858,7 @@ pair counts and the empty-reference constraints gives the two-point program. Thu
  A(n;\{a,b\})\le U_3^{(d)}(n;a,b)\le U_2^{(d)}(n;a,b).
 \end{equation}
 
-\paragraph{When is the three-point program bounded?}
+\paragraph{Boundedness of the three-point program}
 For $p\ge2$ and $j\ge1$, let $\xi_j^{(p)}$ be the largest zero of $g_j^{(p)}$.
 The zeros are simple and lie in $(-1,1)$; those of consecutive degrees strictly interlace
 \cite[Section~18.2(vi)]{DLMF}. In particular, $\xi_{j-1}^{(p)}$ lies strictly between the two largest
@@ -885,7 +885,7 @@ First suppose that all these values are nonnegative. For any $S\ge1$, set $x_b=S
 $u_3=S(S-1)$, with the other pair and triangle counts zero. The block $M_0$ is the outer
 product of $(1,0,S)^\top$ with itself. For $1\le j\le d$ the only possibly nonzero entry of $M_j$
 is $S(1-b^2)^j[1+(S-1)g_j^{(p)}(\rho)]\ge0$. The Gegenbauer addition formula at equal latitudes
-\cite[Eq.~18.18.8]{DLMF} expands $g_j^{(n)}(b^2+(1-b^2)t)$ as a nonnegative linear combination
+\cite[Eqs.~18.18.8--18.18.9]{DLMF} expands $g_j^{(n)}(b^2+(1-b^2)t)$ as a nonnegative linear combination
 of $g_i^{(p)}(t)$, $0\le i\le j$ (with the circle normalization when $n=3$).
 At $t=\rho$ the argument on the left is $b$, so $g_j^{(n)}(b)\ge0$ for $0\le j\le d$.
 Hence the empty-reference inequalities hold as well. The objective $1+S$ is unbounded.
@@ -920,7 +920,7 @@ Since $\xi_3^{(n-1)}=\sqrt{3/(n+1)}$, the criterion becomes
 Thus, on this interval, the sign of the denominator in the cubic bound below
 determines precisely when the degree-three program is bounded.
 
-\paragraph{A bound from two blocks.}
+\paragraph{A bound from two blocks}
 We derive an explicit upper bound by combining inequalities from $M_0\succeq0$ and
 $M_k\succeq0$ for some $k\ge1$. The argument generalizes the proof of Okuda and Yu
 \cite[Proposition~3.5]{OY16} for equiangular lines to arbitrary two-distance labels, degrees, and weights.
@@ -977,7 +977,7 @@ if its coefficient equals $p$, and a triangle type can have positive count only 
 Moreover, since $c<0$, equality in the last inequality requires $T=S(S-1)$.
 \end{proof}
 
-\paragraph{Choosing the cubic kernel and constant weight.}
+\paragraph{Choosing the cubic kernel and constant weight}
 For $a=-\alpha$, $b=\alpha$, the choice $k=3$, $f(t)=t$ in
 \eqref{eq:weighted-comparison-bound} recovers the bound of Okuda and Yu
 \cite[Theorem~2.1]{OY16} in its stated parameter range when all four triangle types
@@ -1099,7 +1099,7 @@ The expression for $B(n,b)$ agrees algebraically with the second branch of the
 Okuda--Yu equiangular bound \cite[Theorem~2.1]{OY16}. Here the constant weight proves
 it on the unequal-angle line $2a=3b-1$.
 
-\paragraph{From the upper bound to an exact value.}
+\paragraph{From the upper bound to an exact value}
 At equality in Theorem~\ref{thm:constant-cubic}, the only pair and triangle
 counts that can be positive are $x_b$ and $u_3$. Thus $S=x_b$, $T=u_3$, and
 equality in \eqref{eq:three-point-aggregate} leaves a single candidate:
@@ -1236,7 +1236,7 @@ of Theorem~\ref{thm:constant-cubic}. Thus the candidate is feasible in every deg
 $B(n,b)$, proving \eqref{eq:exact-three-value} and uniqueness.
 \end{proof}
 
-\paragraph{Comparison with the geometric maximum.}
+\paragraph{Comparison with the geometric maximum}
 Theorem~\ref{thm:exact-three} allows us to compare the exact three-point value with
 the largest spherical set. Geometric asymptotics for fixed inner products in this
 range are known \cite[Theorem~1.12(a)]{JTTYZ23}. Here we choose varying inner
@@ -1313,16 +1313,16 @@ particular angles. At higher point levels, a question suggested by this example 
 which reference configurations and degrees suffice to bring the bound below the
 required graph order.
 
-We made exploratory checks of prescribed three-point counts for candidates with $v<10^6$
-passing the Krein conditions and standard absolute bounds. For the degrees tested, every candidate excluded by these checks was already ruled out
-by either the applicable $\binom{n+1}{2}$ bound~\cite{M09,N81} or the scalar Gegenbauer
-constraints.
+In an exploratory scan of prescribed three-point counts for candidates with
+$10^4<v\le10^6$ passing the Krein conditions and standard absolute bounds,
+we found violations at $v=25{,}281$ and $592{,}900$. In both cases $a+b\ge0$
+and $\binom{n+1}{2}<v$, so the spherical two-distance bound~\cite{M09}
+already excludes the parameters.
 
 A complementary direction is to impose linear relations among higher-order subgraph
 counts arising from strong regularity. Kov\'a\v cikov\'a~\cite[Chapters~3--4]{K15} studied such identities and their
 interaction with Gegenbauer positivity. The bounds proved here use only spherical constraints.
-Our initial four-point experiments with SRG identities yielded no further exclusions among
-the Brouwer-table candidates tested. Liao, Wang, Yu and Cai \cite{LWYC26}
+Liao, Wang, Yu and Cai \cite{LWYC26}
 subsequently combined higher-point blocks with counting identities for larger
 configurations.
 
@@ -1389,11 +1389,7 @@ from the embedding data. The resulting bound is
 \label{sec:verification}
 The Python implementation used for the first version of this paper constructs the
 SDP in the framework of de Laat et al.\ \cite{dLCdOV22} and uses
-SDPA-GMP~\cite{N10} for the numerical search. The authors' \href{https://github.com/Wideep886/Nonexistence_of_strongly_regular_graphs_via_multipoint_spherical_semidefinite_bounds}{repository}
-preserves the first manuscript, its code and its four six-point certificates
-under \texttt{arxiv\_v1/}. For the present formulation, the \texttt{certificates/}
-directory contains the exact witnesses for Table~\ref{tab:main-bounds}, a Python
-verifier and a guide to the four exclusions.
+SDPA-GMP~\cite{N10} for the numerical search.
 
 \begin{figure}[htbp]
 \centering
@@ -1445,9 +1441,20 @@ calls Clarabel directly. For each displayed integer bound $B$ in
 Table~\ref{tab:main-bounds}, it recovers a feasible rational dual solution
 with objective below $B+1$.
 
-The verifier reconstructs the coefficients from $(n,a,b,h,d)$ in
-Python's rational arithmetic and checks every dual inequality. It checks that each pivot is nonnegative, taking a Schur
-complement at a positive pivot and requiring the corresponding row to vanish at a zero pivot.
+The verifier reconstructs the coefficients from $(n,a,b,h,d)$ and checks
+every dual inequality in exact arithmetic. The inputs in
+Table~\ref{tab:main-bounds} are rational. For the irrational embeddings in
+the Brouwer snapshot it uses the corresponding real quadratic field.
+It takes a Schur complement at a positive pivot and requires the remaining
+pivot row to vanish at a zero pivot. A negative pivot fails the test.
+
+\paragraph{Code and data availability}
+The repository contains the exact witnesses for Table~\ref{tab:main-bounds},
+the verification code and a guide to the four exclusions in \texttt{certificates/}.
+The full Brouwer table and its witnesses are in \texttt{reproduction/}.
+The first manuscript and its computational supplement are archived in
+\texttt{arxiv\_v1/}. The repository address is
+{\small\urlstyle{same}\url{https://github.com/Wideep886/Nonexistence_of_strongly_regular_graphs_via_multipoint_spherical_semidefinite_bounds}}.
 
 % End certificate_appendix.tex
 
@@ -1491,7 +1498,9 @@ The four complement classes excluded in the last row of Table~\ref{tab:excluded-
 are represented by $(351,140,73,44)$, $(550,162,75,36)$,
 $(703,182,81,35)$ and $(841,200,87,35)$. Their six-point upper bounds are
 respectively $348,506,592,668$. For the 841-vertex case the embedding has $n=40$ and $a+b>0$, so the
-strengthened absolute bound gives $v\le\binom{41}{2}=820$~\cite{M09,N81}. At point levels $2,3,4,5,6$ the numbers
+spherical two-distance bound gives $v\le\binom{41}{2}=820$~\cite{M09}.
+Neumaier's graph-theoretic bound gives the same inequality since
+$\mu=35>(s+1)(s+2)$ for $s=-3$~\cite[Theorem~2(iii)]{N81}. At point levels $2,3,4,5,6$ the numbers
 of excluded parameter rows are, respectively, $272,274,282,290,292$;
 these are cumulative counts under the displayed certified upper bounds.
 
@@ -1871,9 +1880,8 @@ A. Barg and W.-H. Yu, \href{https://doi.org/10.1080/10586458.2013.767725}{New bo
 \emph{Experimental Mathematics} \textbf{22} (2013), 187--194.
 
 \bibitem{BY14}
-A. Barg and W.-H. Yu, New bounds for equiangular lines, in \emph{Discrete Geometry and Algebraic
+A. Barg and W.-H. Yu, \href{https://doi.org/10.1090/conm/625/12494}{New bounds for equiangular lines}, in \emph{Discrete Geometry and Algebraic
 Combinatorics}, \emph{Contemporary Mathematics} \textbf{625} (2014), 111--121.
-\href{https://arxiv.org/abs/1311.3219}{arXiv:1311.3219}.
 
 \bibitem{B14}
 A. Bondarenko, \href{https://doi.org/10.1007/s00454-014-9579-4}{On Borsuk's conjecture for two-distance sets},
@@ -1907,7 +1915,7 @@ M.-Y. Cao, J. H. Koolen, Y.-C. R. Lin, and W.-H. Yu,
 
 \bibitem{CDL24}
 H. Cohn, D. de Laat, and N. Leijenhorst, Optimality of spherical codes via exact
-semidefinite programming bounds, \href{https://arxiv.org/abs/2403.16874}{arXiv:2403.16874}, 2024.
+semidefinite programming bounds, \href{https://arxiv.org/abs/2403.16874v2}{arXiv:2403.16874}, 2024, revised 2026.
 
 \bibitem{dLCdMK23}
 D. de Laat, F. Caluza Machado, and W. de Muinck Keizer, The Lasserre hierarchy for
@@ -1929,8 +1937,9 @@ convex optimization}, \emph{Journal of Machine Learning Research}
 \textbf{17} (2016), no.~83, 1--5.
 
 \bibitem{GC24}
-P. J. Goulart and Y. Chen, Clarabel: an interior-point solver for conic
-programs with quadratic objectives, \href{https://arxiv.org/abs/2405.12762}{arXiv:2405.12762}, 2024.
+P. J. Goulart and Y. Chen, \href{https://doi.org/10.1007/s12532-026-00320-7}{Clarabel: an interior-point solver for conic
+programs with quadratic objectives}, \emph{Mathematical Programming Computation}
+\textbf{18} (2026), 1279--1361.
 
 \bibitem{H20}
 C. R. Harris et al., \href{https://doi.org/10.1038/s41586-020-2649-2}{Array programming with NumPy},
@@ -1980,7 +1989,7 @@ O. R. Musin, \href{https://doi.org/10.1016/j.jcta.2008.09.003}{Spherical two-dis
 \emph{Journal of Combinatorial Theory, Series A} \textbf{116} (2009), 988--995.
 
 \bibitem{M14}
-O. R. Musin, Multivariate positive definite functions on spheres,
+O. R. Musin, \href{https://doi.org/10.1090/conm/625/12498}{Multivariate positive definite functions on spheres},
 in \emph{Discrete Geometry and Algebraic Combinatorics},
 \emph{Contemporary Mathematics} \textbf{625} (2014), 177--190.
 \href{https://arxiv.org/abs/math/0701083v2}{arXiv:math/0701083v2}, 2008.
@@ -1991,15 +2000,15 @@ M. Nakata, \href{https://doi.org/10.1109/CACSD.2010.5612693}{A numerical evaluat
 arithmetic version of semidefinite programming solver: SDPA-GMP, -QD and -DD},
 in \emph{2010 IEEE International Symposium on Computer-Aided Control System Design}, 29--34.
 
-\bibitem{DLMF}
-NIST Digital Library of Mathematical Functions, Chapter~18, Classical Orthogonal Polynomials.
-\url{https://dlmf.nist.gov/18}. Accessed 3 December 2026.
-
 \bibitem{N81}
 A. Neumaier, \href{https://doi.org/10.1007/BFb0092282}{New inequalities for the parameters of an association scheme},
 in \emph{Combinatorics and Graph Theory (Calcutta, 1980)}, S. B. Rao
 (ed.), Lecture Notes in Mathematics 885, Springer, 1981, 365--367.
 \href{https://arnold-neumaier.at/scan/15.pdf}{Author's manuscript}.
+
+\bibitem{DLMF}
+NIST Digital Library of Mathematical Functions, Chapter~18, Orthogonal Polynomials.
+\url{https://dlmf.nist.gov/18}. Accessed 8 December 2026.
 
 \bibitem{OY16}
 T. Okuda and W.-H. Yu, \href{https://doi.org/10.1016/j.ejc.2015.11.003}{A new relative bound for equiangular lines and

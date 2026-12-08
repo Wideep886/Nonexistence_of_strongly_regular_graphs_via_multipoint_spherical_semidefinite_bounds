@@ -8,6 +8,12 @@ from pathlib import Path
 import argparse
 import gzip
 import json
+from math import floor
+
+if __package__:
+    from .embedding import decode_number
+else:
+    from embedding import decode_number
 
 
 def triangle(num_vertices):
@@ -45,7 +51,7 @@ def gram(adjacency, a, b):
 
 def psd_rank(matrix):
     """Exact Schur complements with the required zero-pivot row test."""
-    data = [[Q(value) for value in row] for row in matrix]
+    data = [[decode_number(value) for value in row] for row in matrix]
     rank = 0
     for k, row in enumerate(data):
         pivot = row[k]
@@ -114,7 +120,7 @@ def supported_terms(adjacency, m):
 
 def model(n, a, b, h, d):
     """Build exact upper-triangular trace coefficients directly inside each F."""
-    a, b = Q(a), Q(b)
+    a, b = decode_number(a), decode_number(b)
     if not (2 <= h <= min(n, 6) and -1 <= a < b < 1 and d >= 0):
         raise ValueError("Unsupported LY_NF inputs")
     types = {}
@@ -190,7 +196,7 @@ def bound_for_order(order, alpha):
 def verify(certificate, target=None, *, include_rows=False):
     n, a, b, h, d = (certificate[key] for key in ('n', 'a', 'b', 'h', 'd'))
     blocks, rows = model(n, a, b, h, d)
-    alpha = Q(certificate['alpha'])
+    alpha = decode_number(certificate['alpha'])
     raw_blocks = certificate['blocks']
     if len(raw_blocks) != len(blocks):
         raise ValueError("Wrong number of dual blocks")
@@ -199,7 +205,7 @@ def verify(certificate, target=None, *, include_rows=False):
         if keys != [spec[:3] for spec in blocks]:
             raise ValueError("Wrong labels or order in dual blocks")
         raw_blocks = [entry['Z'] for entry in raw_blocks]
-    matrices = [[[Q(v) for v in row] for row in matrix] for matrix in raw_blocks]
+    matrices = [[[decode_number(v) for v in row] for row in matrix] for matrix in raw_blocks]
     ranks = []
     for spec, matrix in zip(blocks, matrices):
         size = spec[-1]
@@ -222,7 +228,7 @@ def verify(certificate, target=None, *, include_rows=False):
     if target is not None and alpha >= target + 1:
         raise ValueError(f"alpha misses Table 1 target {target}")
     result = {
-        'bound': alpha.numerator // alpha.denominator,
+        'bound': floor(alpha),
         'alpha': str(alpha),
         'minimum_coefficient_slack': str(slack),
         'dual_psd_blocks': len(blocks),
@@ -301,11 +307,11 @@ def main():
                     raise ValueError(f"Missing the two-sided Table 1 floor in {path}")
                 results.append(dict(v=v, h=h, table_bound=target, **result))
                 print(f"v={v:4} h={h} table={target:4} verified={result['bound']:4} "
-                      f"alpha={float(Q(result['alpha'])):.9f}", flush=True)
+                      f"alpha={float(decode_number(result['alpha'])):.9f}", flush=True)
     for path in args.certificate:
         result = verify(read_json(path), args.target)
         results.append(dict(file=path.name, **result))
-        print(f"{path.name} verified={result['bound']} alpha={float(Q(result['alpha'])):.9f}", flush=True)
+        print(f"{path.name} verified={result['bound']} alpha={float(decode_number(result['alpha'])):.9f}", flush=True)
     if args.report:
         args.report.write_text(json.dumps(results, indent=2) + '\n', encoding='utf-8')
     print(f"{len(results)} exact certificate(s) verified")

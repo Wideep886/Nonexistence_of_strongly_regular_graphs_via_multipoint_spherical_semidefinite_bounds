@@ -1,0 +1,16 @@
+{
+  "range": [
+    100001,
+    500000
+  ],
+  "checker": "canonical-three-point-v1",
+  "enumeration_complete": true,
+  "enumeration_batches_committed": 5625,
+  "scanned_base_classes": 806245,
+  "screened_classes": 783569,
+  "pending": 0,
+  "passed": 783569,
+  "violations": 0,
+  "unresolved": 0,
+  "complete": true
+}

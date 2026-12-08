@@ -9,7 +9,7 @@ Theorem 1 excludes four strongly regular graphs by bounding the cardinality of t
 | Revised paper | [PDF](paper/Nonexistence_of_strongly_regular_graphs_via_multipoint_spherical_semidefinite_bounds_v2.pdf) · [LaTeX](paper/Nonexistence_of_strongly_regular_graphs_via_multipoint_spherical_semidefinite_bounds_v2.tex) |
 | The four exclusions and the worked five-point example | [Certificate guide (PDF)](certificates/certificate_guide.pdf) · [LaTeX](certificates/certificate_guide.tex) · [exact verifier](certificates/verify.py) · [rational witnesses](certificates/data/) |
 | The twelve Koolen–Gebremichel candidates in Table 1 | [Table (CSV)](reproduction/table1.csv) · [inputs and bounds (JSON)](certificates/table1.json) |
-| Full Brouwer table used in Appendix B, through 1,300 vertices | [Table (PDF)](reproduction/brouwer_h2_h6.pdf) · [table (CSV)](reproduction/brouwer_h2_h6.csv) · [scope and column definitions](reproduction/README.md) |
+| Full Brouwer table used in Appendix B, through 1,300 vertices | [Table (PDF)](reproduction/brouwer_h2_h6.pdf) · [table (CSV)](reproduction/brouwer_h2_h6.csv) · [scope and column definitions](reproduction/README.md) · [exact witnesses and verification](reproduction/brouwer_witnesses/) |
 | First arXiv version, 29 September 2026 | [Original paper](arxiv_v1/paper/2609.37901v1.pdf) · [original code and verification instructions](arxiv_v1/README.md) · [archive provenance](arxiv_v1/ARCHIVE.md) |
 
 ## What changed between the two versions?
