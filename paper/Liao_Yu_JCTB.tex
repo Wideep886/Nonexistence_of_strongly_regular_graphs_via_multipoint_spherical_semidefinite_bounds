@@ -1,0 +1,2013 @@
+\documentclass[preprint,11pt,a4paper,nonatbib]{elsarticle}
+\usepackage{geometry}\geometry{a4paper,margin=27mm}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,array,microtype,longtable,graphicx}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Nonexistence of strongly regular graphs via multipoint spherical semidefinite bounds},pdfauthor={Zhen-Qi Liao and Wei-Hsuan Yu}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\suppref}[1]{Supplement, #1}
+\DeclareMathOperator{\spanop}{span}
+\setlength{\emergencystretch}{2em}
+\allowdisplaybreaks[2]
+\journal{Journal of Combinatorial Theory, Series B}
+\begin{document}
+\begin{frontmatter}
+\renewcommand{\ttdefault}{\rmdefault}
+\title{Nonexistence of strongly regular graphs\\via multipoint spherical semidefinite bounds}
+\author{Zhen-Qi Liao}
+\ead{l0911487082@gmail.com}
+\author{Wei-Hsuan Yu\corref{cor}}
+\ead{whyu@math.ncu.edu.tw}
+\cortext[cor]{Corresponding author.}
+\affiliation{organization={Department of Mathematics, National Central University},
+  addressline={300 Zhongda Road, Zhongli District}, city={Taoyuan City},
+  postcode={320317}, country={Taiwan}}
+
+\begin{abstract}
+We use multipoint semidefinite bounds to exclude strongly regular graphs with
+parameters $(351,140,73,44)$,
+$(550,162,75,36)$, $(703,182,81,35)$ or $(1344,221,88,26)$. These four exclusions
+imply that a primitive strongly regular graph with smallest eigenvalue $-3$
+and $\mu\notin\{6,9\}$ has at most $575$ vertices, by a reduction of Koolen and
+Gebremichel. Our bounds use only the dimension and the two inner products of the
+associated spherical embeddings.
+We express multipoint semidefinite constraints in terms of configuration counts
+and obtain the exclusions from rational dual certificates at the five- and
+six-point levels. For certain dimensions and inner products on the line
+$2a=3b-1$ arising from these embeddings, we also determine the exact value of
+the three-point semidefinite program with all Gegenbauer degrees retained.
+Along an explicit family in dimension $n$, the ratio of this value to the
+maximum size of a spherical two-distance set is asymptotic to $\sqrt n/3$.
+\end{abstract}
+\begin{keyword}
+Strongly regular graphs \sep Spherical two-distance sets \sep Semidefinite programming \sep Gegenbauer polynomials
+\MSC[2020] Primary 05E30 \sep Secondary 90C22
+\end{keyword}
+\end{frontmatter}
+
+\section{Introduction}\label{sec:introduction}
+A strongly regular graph with parameters $(v,\kappa,\lambda,\mu)$ has $v$ vertices of
+degree $\kappa$. An adjacent pair has $\lambda$ common neighbors, and a nonadjacent
+pair has $\mu$. The graph is primitive if both it and its complement are connected.
+Koolen and Gebremichel conjectured that a primitive strongly regular graph with
+smallest eigenvalue $-3$ and $\mu\notin\{6,9\}$ has at most $276$ vertices.
+Their parameter table lists twelve cases above this threshold
+\cite[Table~1 and Conjecture~5]{KG22}. We use spherical two-distance bounds to
+exclude four of them.
+
+Fix $n\ge2$ and two inner products $-1\le a<b<1$. How large can a set of unit vectors in $\R^n$
+be if every pair of distinct vectors has inner product $a$ or $b$? Write
+\[
+ A(n;\{a,b\})=\max\bigl\{|X|: X\subseteq S^{n-1},\;
+ \langle x,y\rangle\in\{a,b\}\text{ for all distinct }x,y\in X\bigr\}.
+\]
+We call such an $X$ a spherical two-distance set with prescribed inner products $a,b$.
+
+Projecting the coordinate vectors of a
+primitive strongly regular graph onto a nonprincipal eigenspace and normalizing gives one
+unit vector per vertex, with inner products determined by adjacency \cite[Section~1.3.5]{BvM22}.
+Bondarenko used this embedding to construct a two-distance counterexample to Borsuk's
+conjecture \cite{B14}. Bondarenko and coauthors combined Euclidean representations
+with lower bounds on the number of $4$-cliques to exclude the parameter sets
+$(76,30,8,14)$ and $(460,153,32,60)$ \cite{BMPRV18,BPR17}. Here the
+cardinality of the spherical set alone gives the obstruction. If a graph on
+$v$ vertices has spherical embedding data $(n,a,b)$, then
+\[
+ v\le A(n;\{a,b\}).
+\]
+Hence an upper bound on $A(n;\{a,b\})$ smaller than $v$ rules out the graph.
+
+The linear programming bound of Delsarte, Goethals and Seidel \cite{DGS77} uses Gegenbauer
+positivity to constrain the distribution of inner products. For the pair distributions prescribed
+by strongly regular graph parameters, substitution into the Krein formulas \cite[Section~1.3.4]{BvM22}
+shows that the two Krein conditions are equivalent to the degree-three Gegenbauer
+inequalities in the two nonprincipal eigenspace embeddings. Multipoint semidefinite
+constraints additionally test whether the pair distribution extends to counts of triangles and
+larger configurations satisfying the corresponding matrix inequalities.
+
+Bachoc and Vallentin \cite{BV08} developed three-point semidefinite bounds for the kissing
+number, and Barg and Yu \cite{BY13,BY14} applied this method to spherical two-distance sets and
+equiangular lines. Cohn, de Laat and Leijenhorst \cite{CDL24} used exact three-point certificates
+to prove optimality of several spherical codes, including spectral embeddings of triangle-free
+strongly regular graphs. Musin's multivariate Gegenbauer polynomials \cite{M14} allow several
+reference points to be fixed simultaneously. Based on these kernels, de Laat, Caluza Machado,
+de Oliveira Filho and Vallentin \cite{dLCdOV22} developed multipoint semidefinite bounds within
+a relaxation of the Lasserre hierarchy, while Kao and Yu \cite{KY22} obtained an alternative
+formulation using finite inner-product labels.
+
+Our first aim is to exclude strongly regular graph parameters using only the associated
+spherical two-distance problem, even when the Krein conditions and the standard absolute
+bounds are satisfied. To the best of our knowledge, no new nonexistence result under these
+conditions had previously been obtained solely from multipoint spherical cardinality bounds.
+The following theorem answers the strongly regular graph part of Question~5.5 of Kao and Yu
+\cite{KY22}.
+\begin{theorem}\label{thm:nonexistence}
+No strongly regular graph has any of the following parameter sets $(v,\kappa,\lambda,\mu)$:
+\[
+ (351,140,73,44),\quad (550,162,75,36),\quad
+ (703,182,81,35),\quad (1344,221,88,26).
+\]
+\end{theorem}
+
+All four parameter sets satisfy the Krein conditions and the standard absolute bounds.
+Once $(n,a,b)$ are determined, no additional constraints arising from regularity or common-neighbor
+structure are imposed. The exclusions follow entirely from spherical two-distance
+bounds using configurations of up to six points, with feasible dual solutions verified in exact
+rational arithmetic. For the cases on $351$ and $703$ vertices, the classical
+bound $\binom{n+1}{2}$ for $a+b\ge0$ \cite{M09} equals the required graph order.
+The six-point bounds at the prescribed inner products are $348$ and $592$,
+respectively.
+
+In a systematic investigation of Brouwer's parameter tables \cite{B26} through $v=1300$, we
+observed that every parameter set excluded by our multipoint bounds but satisfying the
+Krein conditions and both eigenspace absolute bounds has, up to complementation, smallest
+eigenvalue $-3$. This observation led us to the twelve cases above. Combining
+the reduction of Koolen and Gebremichel with Theorem~\ref{thm:nonexistence}, we obtain
+\[
+ v\le575
+\]
+for primitive strongly regular graphs with smallest eigenvalue $-3$ and $\mu\notin\{6,9\}$.
+
+For $m\ge1$ reference points, the monomial formulation of de Laat et al.\ uses polynomials
+of total degree at most $\ell$, whereas the finite-label formulation of Kao and Yu uses arbitrary
+weights on the possible inner-product labels. The corresponding matrix orders are
+\[
+ \binom{m+\ell}{m}\qquad\text{and}\qquad
+ \begin{cases}2^m+1,&k=0,\\2^m,&k\ge1,\end{cases}
+\]
+where $k$ is the Gegenbauer degree. Numerical difficulties in our early implementations
+led us to incorporate the finite-label weights of Kao and Yu into the framework and
+code of de Laat et al. This approach underlies the first version of this paper.
+Appendix~\ref{sec:verification} describes the computations.
+
+In the present formulation, the variables are the counts $N_P$ of complete
+configurations $P$. For each reference configuration $H$ and
+Gegenbauer degree $k$, the constraints take the form
+\[
+ \sum_P N_P C_{H,k}(P)\succeq0,
+\]
+where each coefficient matrix is computed by selecting copies of $H$ within $P$. In the graph
+interpretation, $N_P$ counts labelled copies of the induced subgraph of type $P$.
+The computed bounds agreed on the cases tested in all three formulations.
+
+Section~\ref{sec:analytic} uses the three-point SDP to study when a few constraints
+determine its value. The embedding in the eigenspace of the larger nonprincipal
+eigenvalue gives $2a=3b-1$ when the smallest eigenvalue is $-3$. Following Okuda
+and Yu \cite{OY16}, we combine a degree-zero count inequality with a weighted cubic
+kernel. For the parameters in Theorem~\ref{thm:constant-cubic}, this gives an explicit
+upper bound and forces a single candidate distribution at equality.
+Theorem~\ref{thm:exact-three} gives additional conditions ensuring that this candidate
+is feasible in every degree. Corollary~\ref{cor:geometric-gap} compares the resulting
+SDP value with the geometric maximum along one family of inner products.
+
+Section~\ref{sec:kernels} derives the matrix inequalities, and Section~\ref{sec:programs} presents the primal and dual
+programs. Section~\ref{sec:applications} proves the nonexistence results and develops the analytic three-point bounds. Appendix~\ref{app:certificates} describes the construction and exact verification
+of the certificates. Appendix~\ref{app:excluded-rows} lists the $292$ excluded parameter rows in Brouwer's table
+snapshot. The accompanying
+\href{https://github.com/Wideep886/Nonexistence_of_strongly_regular_graphs_via_multipoint_spherical_semidefinite_bounds}{repository}
+contains the complete two- through six-point table for the snapshot studied in
+Appendix~\ref{app:excluded-rows}, the certificates for Table~\ref{tab:main-bounds}
+and their verification code.
+
+\paragraph{Subsequent developments.}
+The \href{https://arxiv.org/abs/2609.37901v1}{first version of this paper}, posted on arXiv in September 2026,
+contained the four exclusions in Theorem~\ref{thm:nonexistence}.
+During the revision of this paper, Liao, Wang, Yu and Cai \cite{LWYC26}
+combined Gegenbauer positivity with counting identities for strongly regular graphs
+to exclude six further cases from the same list, using additional structural
+constraints in three of those cases.
+Kova\v l treated the cases on $288$ and $300$ vertices \cite{Koval288,Koval300}.
+Taken together, these results exclude all twelve parameter sets in Table~1 of
+Koolen and Gebremichel \cite{KG22}.
+
+\section{Gegenbauer kernels and multipoint matrix inequalities}
+\label{sec:kernels}
+For an integer $n\ge2$, let
+\[
+ S^{n-1}=\{x\in\R^n:\|x\|=1\}.
+\]
+For integers $q\ge2$ and $k\ge0$, write $g_k^{(q)}$ for the Gegenbauer
+polynomial for $S^{q-1}$, normalized by $g_k^{(q)}(1)=1$. With this
+dimension parameter, the polynomials are specified by
+\begin{equation}\label{eq:gegenbauer-recurrence}
+ \begin{aligned}
+ g_0^{(q)}(t)&=1,\qquad g_1^{(q)}(t)=t,\\
+ g_{k+1}^{(q)}(t)
+ &=\frac{(2k+q-2)tg_k^{(q)}(t)-kg_{k-1}^{(q)}(t)}{k+q-2},
+ \qquad k\ge1.
+ \end{aligned}
+\end{equation}
+In particular,
+\begin{equation}\label{eq:low-degree-gegenbauer}
+ g_2^{(q)}(t)=\frac{qt^2-1}{q-1},\qquad
+ g_3^{(q)}(t)=\frac{(q+2)t^3-3t}{q-1}.
+\end{equation}
+For $q=2$ the recurrence gives the Chebyshev polynomials
+$g_k^{(2)}(\cos\theta)=\cos(k\theta)$, so the same definition includes
+this boundary dimension.
+
+Let $H=(h_1,\ldots,h_m)$ be an ordered configuration of linearly independent
+unit vectors, where $0\le m\le n-2$. Put $W=\operatorname{span}(H)$ and,
+for $x,y\in S^{n-1}$, let $x^\perp,y^\perp$ denote their orthogonal
+projections onto $W^\perp$. We use Musin's multivariate Gegenbauer kernel
+\cite[Definition~2.1]{M14} in the following subspace form:
+\begin{equation}\label{eq:kernel-subspace}
+ Q_k^{n,m}(H;x,y)=\|x^\perp\|^k\|y^\perp\|^k
+ g_k^{(n-m)}\!\left(
+ \frac{\langle x^\perp,y^\perp\rangle}{\|x^\perp\|\|y^\perp\|}
+ \right),\qquad k\ge0.
+\end{equation}
+The expression is first evaluated when both projections are nonzero and
+then extended as a polynomial in $\langle x^\perp,y^\perp\rangle$,
+$\|x^\perp\|^2$ and $\|y^\perp\|^2$. In particular,
+\[
+ Q_0^{n,m}(H;x,y)=1,\qquad Q_k^{n,m}(H;x,y)=0
+ \quad\text{if }k\ge1\text{ and }(x^\perp=0\text{ or }y^\perp=0).
+\]
+The zero-projection condition includes any point in $W$, whether or not it
+belongs to $H$. The kernel depends only on the subspace $W$; the ordering
+of $H$ will be retained to index the weight labels $H^\top x$. For the
+empty reference $H=\varnothing$, so $W=\{0\}$,
+\begin{equation}\label{eq:kernel-empty}
+ Q_k^{n,0}(\varnothing;x,y)=g_k^{(n)}(\langle x,y\rangle),
+\end{equation}
+the ordinary Gegenbauer kernel used in the linear programming bound of
+Delsarte, Goethals and Seidel \cite{DGS77}.
+
+For nonempty $H$, also regard $H$ as the matrix with columns
+$h_1,\ldots,h_m$, and write
+\[
+ G_H=H^\top H=(\langle h_i,h_j\rangle)_{i,j=1}^m\succ0,
+ \qquad u=H^\top x,\quad v=H^\top y,\quad t=\langle x,y\rangle.
+\]
+The orthogonal projection onto $W$ is $HG_H^{-1}H^\top$, so
+\begin{equation}\label{eq:projection-data}
+ \begin{aligned}
+ \|x^\perp\|^2&=1-u^\top G_H^{-1}u,&
+ \|y^\perp\|^2&=1-v^\top G_H^{-1}v,\\
+ \langle x^\perp,y^\perp\rangle&=t-u^\top G_H^{-1}v.
+ \end{aligned}
+\end{equation}
+Thus the same kernel can be evaluated from Gram data:
+\begin{equation}\label{eq:kernel-gram}
+ \begin{aligned}
+ Q_k^{n,m}(H;x,y)
+ &=(1-u^\top G_H^{-1}u)^{k/2}(1-v^\top G_H^{-1}v)^{k/2}\\
+ &\quad\times g_k^{(n-m)}\!\left(
+ \frac{t-u^\top G_H^{-1}v}
+ {\sqrt{(1-u^\top G_H^{-1}u)(1-v^\top G_H^{-1}v)}}
+ \right).
+ \end{aligned}
+\end{equation}
+As in \eqref{eq:kernel-subspace}, the boundary values are defined by
+polynomial extension. The data $G_H,u,v,t$ are read from the inner
+products of the given vectors; no orthonormal basis or coordinate
+realization is needed to evaluate the kernel. In particular its value is
+unchanged under a simultaneous orthogonal transformation of $H,x,y$.
+Applying \eqref{eq:gegenbauer-recurrence} with $q=n-m$ evaluates the
+kernel by polynomial operations, including at boundary points:
+\begin{equation}\label{eq:kernel-recurrence}
+ \begin{aligned}
+ Q_0^{n,m}(H;x,y)&=1,\\
+ Q_1^{n,m}(H;x,y)&=t-u^\top G_H^{-1}v,\\
+ Q_{k+1}^{n,m}(H;x,y)
+ &=\frac{2k+n-m-2}{k+n-m-2}
+ (t-u^\top G_H^{-1}v)Q_k^{n,m}(H;x,y)\\
+ &\quad-\frac{k}{k+n-m-2}
+ (1-u^\top G_H^{-1}u)(1-v^\top G_H^{-1}v)
+ Q_{k-1}^{n,m}(H;x,y),\qquad k\ge1.
+ \end{aligned}
+\end{equation}
+
+\begin{proposition}[Musin's positivity]\label{prop:musin}
+Let $H$ be an ordered configuration of $m$ linearly independent unit vectors in $\R^n$,
+where $0\le m\le n-2$. For every finite $X\subseteq S^{n-1}$ and every integer $k\ge0$,
+\begin{equation}\label{eq:musin-positivity}
+ [Q_k^{n,m}(H;x,y)]_{x,y\in X}\succeq0.
+\end{equation}
+\end{proposition}
+\begin{proof}
+Choose an orthonormal basis of $W$ and extend it to one of $\R^n$.
+In these coordinates, \eqref{eq:kernel-subspace} is Musin's multivariate
+Gegenbauer kernel, and the assertion is his positivity theorem
+\cite[Theorem~3.1]{M14}.
+\end{proof}
+
+\paragraph{Polynomial weights.}
+For any weights $w_x\in\R$, Proposition~\ref{prop:musin} gives
+\begin{equation}\label{eq:weighted-positivity}
+ \sum_{x,y\in X}w_xw_yQ_k^{n,m}(H;x,y)\ge0.
+\end{equation}
+For $m\ge1$, take $w_x=f(H^\top x)$ with $f$ a polynomial of degree
+at most $\ell$, where $\ell$ is a nonnegative integer. This gives the
+monomial form of the Bachoc--Vallentin construction for one reference
+point \cite[Remark~3.4]{BV08}, and its multipoint extension through
+Musin's kernel \cite{M14}. Explicitly, write
+\[
+ f(u_1,\ldots,u_m)=
+ \sum_{\substack{\beta_1,\ldots,\beta_m\in\Z_{\ge0}\\
+                  \beta_1+\cdots+\beta_m\le\ell}}
+ c_{\beta_1,\ldots,\beta_m}u_1^{\beta_1}\cdots u_m^{\beta_m}.
+\]
+The coefficients $c_{\beta_1,\ldots,\beta_m}$ are arbitrary real numbers.
+For each pair $x,y$ in the sum, use the coordinates
+\[
+ u=H^\top x=(\langle h_1,x\rangle,\ldots,\langle h_m,x\rangle)^\top,
+ \quad
+ v=H^\top y=(\langle h_1,y\rangle,\ldots,\langle h_m,y\rangle)^\top.
+\]
+Expanding $f(u)f(v)$, \eqref{eq:weighted-positivity} for all such
+polynomials is equivalent to
+\begin{equation}\label{eq:monomial-matrix}
+ \left[\sum_{x,y\in X}Q_k^{n,m}(H;x,y)
+ u_1^{\beta_1}\cdots u_m^{\beta_m}
+ v_1^{\gamma_1}\cdots v_m^{\gamma_m}\right]_{\beta,\gamma}\succeq0,
+\end{equation}
+where the rows and columns are indexed, respectively, by
+$\beta=(\beta_1,\ldots,\beta_m)$ and $\gamma=(\gamma_1,\ldots,\gamma_m)$
+in $\Z_{\ge0}^m$ with $\beta_1+\cdots+\beta_m\le\ell$ and
+$\gamma_1+\cdots+\gamma_m\le\ell$. The monomials specify a space of
+weight functions, with matrix order $\binom{m+\ell}{m}$. For two inner
+products, Kao and Yu use polynomial interpolation on the finite set of
+labels to retain every label-dependent weight
+\cite[Theorem~2.13 and Corollary~2.14]{KY22}. The resulting quadratic
+forms have orders $2^m+1$ at $k=0$ and $2^m$ at $k\ge1$, independent
+of $\ell$. We now express the weighted sum in \eqref{eq:weighted-positivity}
+in terms of configuration counts.
+
+\paragraph{Configuration counts.}
+Assume now that $X\subseteq S^{n-1}$ has $\langle x,y\rangle\in\{a,b\}$
+for distinct $x,y$, where $-1\le a<b<1$. An ordered configuration
+$P=(p_1,\ldots,p_r)$ consists of distinct unit vectors with these prescribed
+inner products. As with $H$, write
+$G_P=P^\top P=(\langle p_i,p_j\rangle)_{i,j=1}^r$.
+Write $[r]=\{1,\ldots,r\}$ and $|P|=r$. Define the labelled count
+\begin{equation}\label{eq:labelled-count}
+ N_P=\#\{\theta:[r]\hookrightarrow X:
+ \langle\theta(i),\theta(j)\rangle=(G_P)_{ij}
+ \text{ for all }i,j\in[r]\}.
+\end{equation}
+Joining vectors when their inner product is $b$ identifies $N_P$ with the
+labelled induced embedding count of the associated graph. Two
+configurations have the same type if their Gram matrices agree after
+simultaneously permuting rows and columns. Their counts are equal. Write
+$\Aut(P)$ for the permutations preserving $G_P$; each point subset of type
+$P$ contributes $|\Aut(P)|$ labelings.
+
+Fix $1\le m\le n-2$ and a reference configuration
+$H=(h_1,\ldots,h_m)$ with $G_H\succ0$. For an ordered tuple
+$B=(b_1,\ldots,b_m)\in X^m$, regard $B$ as its column matrix. When
+$B^\top B=G_H$, the labels $B^\top x$ lie in
+\[
+ \{a,b\}^m\cup\{H^\top h_j:1\le j\le m\},
+\]
+since $B^\top b_j=H^\top h_j$. Choose any real function $f$ on this finite
+union, the same for every such $B$. Applying
+\eqref{eq:weighted-positivity} to each reference tuple $B$ and summing gives
+\begin{equation}\label{eq:weighted-sum}
+ S(H,k,f):=
+ \sum_{\substack{B\in X^m\\B^\top B=G_H}}\sum_{x,y\in X}
+ f(B^\top x)f(B^\top y)Q_k^{n,m}(B;x,y)\ge0.
+\end{equation}
+All pairs are ordered, include $x=y$, and may contain reference points.
+
+For $P=(p_1,\ldots,p_r)$, write $\phi:H\hookrightarrow P$ for an injection
+$\phi:[m]\hookrightarrow[r]$ preserving inner products:
+$(G_P)_{\phi(i),\phi(j)}=(G_H)_{ij}$. Its image is the ordered reference
+\[
+ H_\phi=(p_{\phi(1)},\ldots,p_{\phi(m)}),\qquad H_\phi^\top H_\phi=G_H.
+\]
+The label of $p_i$ is read directly from $G_P$:
+\[
+ H_\phi^\top p_i=
+ ((G_P)_{\phi(1),i},\ldots,(G_P)_{\phi(m),i})^\top,
+ \qquad i\in[r].
+\]
+
+\paragraph{Configuration coefficient matrices.}
+At degree zero the reference weights enter through their sum, while at
+positive degree their kernel terms vanish. List the exterior labels in
+lexicographic order with $a<b$, and put
+\begin{equation}\label{eq:effective-weights}
+ f_k=
+ \begin{cases}
+ \bigl(\sum_{j=1}^m f(H^\top h_j),
+ f(a,\ldots,a),\ldots,f(b,\ldots,b)\bigr)^\top,&k=0,\\
+ \bigl(f(a,\ldots,a),\ldots,f(b,\ldots,b)\bigr)^\top,&k\ge1.
+ \end{cases}
+\end{equation}
+Let $e_u$ be the standard coordinate vector indexed by an exterior label
+$u$. At $k=0$, let $e_{\star}$ be the additional coordinate for the total
+reference weight; at $k\ge1$, set $e_{\star}=0$. The symbol $\star$ is an additional index, distinct from every exterior
+label, even when the zero vector is one of those labels.
+
+For each $\phi:H\hookrightarrow P$, if $r=m+1$, let $i$ be the unique
+index outside $\phi([m])$ and put $u=H_\phi^\top p_i$. If $r=m+2$, let
+$i,j$ be the two indices outside $\phi([m])$ and put
+$u=H_\phi^\top p_i$, $v=H_\phi^\top p_j$; their order will not matter.
+Define
+\begingroup\renewcommand{\arraystretch}{1.2}
+\begin{equation}\label{eq:coefficient-matrices}
+ C_{H,k}(P)=\frac1{|\Aut(P)|}\sum_{\phi:H\hookrightarrow P}
+ \left\{\begin{array}{@{}l@{\enspace}l@{}}
+ e_{\star}e_{\star}^\top,&r=m,\\[2pt]
+ Q_k^{n,m}(H_\phi;p_i,p_i)e_ue_u^\top+e_{\star}e_u^\top+e_ue_{\star}^\top,&r=m+1,\\[2pt]
+ Q_k^{n,m}(H_\phi;p_i,p_j)(e_ue_v^\top+e_ve_u^\top),&r=m+2,\\[2pt]
+ 0,&r\notin\{m,m+1,m+2\}.
+ \end{array}\right.
+\end{equation}
+\endgroup
+Every entry is computed inside the given $P$. An empty sum is zero.
+
+\begin{proposition}[Configuration-count inequalities]\label{prop:weighted-blocks}
+Fix a nonempty reference configuration $H$ of order $m$ as above and an integer $k\ge0$.
+For every real function $f$ on the labels of $H$,
+\begin{equation}\label{eq:count-quadratic}
+ S(H,k,f)=f_k^\top\left(\sum_P N_PC_{H,k}(P)\right)f_k,
+\end{equation}
+and consequently
+\begin{equation}\label{eq:count-matrix}
+ \sum_P N_PC_{H,k}(P)\succeq0.
+\end{equation}
+The sums take one representative of each configuration type on $m$,
+$m+1$ or $m+2$ points. The matrix orders are $2^m+1$ for $k=0$ and
+$2^m$ for $k\ge1$.
+\end{proposition}
+\begin{proof}
+Group \eqref{eq:weighted-sum} by the complete support
+$\{b_1,\ldots,b_m,x,y\}$. There are $N_P/|\Aut(P)|$ point subsets
+of type $P$. After identifying one such subset with $P$, its ordered
+reference tuples and point pairs correspond to the embeddings
+$\phi:H\hookrightarrow P$ and indices $i,j$ with
+$\phi([m])\cup\{i,j\}=[r]$. By \eqref{eq:kernel-gram}, every term
+depends only on these Gram data; changing the identification merely
+reindexes the sum. Thus
+\[
+ S(H,k,f)=\sum_P\frac{N_P}{|\Aut(P)|}
+ \sum_{\phi:H\hookrightarrow P}
+ \sum_{\substack{i,j\in[r]\\\phi([m])\cup\{i,j\}=[r]}}
+ f(H_\phi^\top p_i)f(H_\phi^\top p_j)\cdot
+ Q_k^{n,m}(H_\phi;p_i,p_j).
+\]
+Only orders $m,m+1,m+2$ contribute. There is no division by
+$|\Aut(H)|$, because the reference tuples in \eqref{eq:weighted-sum}
+are ordered.
+
+Fix an embedding $\phi$. At $k=0$ the kernel is $1$, so the inner sum is
+\[
+ \begin{cases}
+ \left(\sum_{j=1}^m f(H^\top h_j)\right)^2,&r=m,\\[4pt]
+ f(u)^2+2f(u)\sum_{j=1}^m f(H^\top h_j),&r=m+1,\\[4pt]
+ 2f(u)f(v),&r=m+2.
+ \end{cases}
+\]
+At positive degree every term involving a reference point vanishes, since
+that point lies in $\operatorname{span}(H_\phi)$ and has zero orthogonal
+projection onto its complement. Only the exterior diagonal when $r=m+1$
+or the two ordered exterior pairs when $r=m+2$ remain. These are exactly
+the quadratic forms of the cases in \eqref{eq:coefficient-matrices}.
+Summing over $\phi$ and $P$ proves \eqref{eq:count-quadratic}.
+
+Finally, the labels $H^\top h_j$ are distinct and disjoint from
+$\{a,b\}^m$: the reference vectors are independent, and the $j$th
+coordinate of $H^\top h_j$ is $1$, whereas $a,b<1$. Therefore every
+effective vector $f_k$ is attained by a choice of $f$; at degree zero any
+prescribed total reference weight can be assigned to one reference label.
+Since \eqref{eq:weighted-sum} is nonnegative for every $f$,
+\eqref{eq:count-matrix} follows.
+\end{proof}
+
+For fixed $H$ and $k$, \eqref{eq:count-matrix} is equivalent to the semidefinite
+constraint of Kao and Yu \cite[Corollary~2.14]{KY22} for the inner products $a,b$.
+Indexing the counts by the complete configuration $P$ lets the code compute its
+coefficient inside $P$ without reconstructing the induced subgraph from the
+reference configuration and the two test points. The individual coefficient
+matrices need not be positive semidefinite. Let $P_1$ be a one-point configuration, and $P_2(t)$ a
+two-point configuration with inner product $t$. Thus
+\[
+ G_{P_1}=[1],\qquad
+ G_{P_2(t)}=\begin{pmatrix}1&t\\t&1\end{pmatrix}
+ \qquad(t\in\{a,b\}).
+\]
+For the empty reference $H=\varnothing$, summing the ordinary Gegenbauer
+kernel over $x,y\in X$ gives
+\begin{equation}\label{eq:empty-reference}
+ N_{P_1}+g_k^{(n)}(a)N_{P_2(a)}+g_k^{(n)}(b)N_{P_2(b)}\ge0,
+ \qquad N_{P_1}=|X|.
+\end{equation}
+Thus $C_{\varnothing,k}(P_1)=[1]$,
+$C_{\varnothing,k}(P_2(t))=[g_k^{(n)}(t)]$, and all other
+empty-reference coefficients are zero.
+
+\section{Primal and dual semidefinite programs}\label{sec:programs}
+Fix the input parameters
+\[
+ n\in\Z_{\ge2},\qquad -1\le a<b<1,\qquad
+ h\in\{2,\ldots,\min(6,n)\},\qquad d\in\Z_{\ge0}.
+\]
+Let $X\subseteq S^{n-1}$ be a finite nonempty spherical two-distance set
+with prescribed inner products $a,b$. Let $\mathcal P_h$ contain one
+ordered representative $P$ of each configuration type on one to $h$
+points. Equivalently, list the positive semidefinite matrices with diagonal
+$1$ and off-diagonal entries in $\{a,b\}$, up to simultaneous permutation
+of rows and columns, and choose a configuration $P$ with each such $G_P$.
+A candidate Gram matrix is realizable in $\R^n$ precisely when it is
+positive semidefinite and has rank at most $n$. Here the rank condition is
+automatic since $h\le n$. The complete configurations $P$ need not be
+linearly independent; only reference configurations will require a
+positive definite Gram matrix. Use $P_1,P_2(a),P_2(b)$ as the one- and
+two-point representatives. Declare one variable $y_P$ for each
+$P\in\mathcal P_h$, and write $y=(y_P)_{P\in\mathcal P_h}$ for the full
+family. For an actual nonempty set $X$, these variables satisfy
+\begin{equation}\label{eq:normalization}
+ y_P=N_P/|X|.
+\end{equation}
+The counts are ordered, so $y_{P_1}=1$ and
+\begin{equation}\label{eq:pair-objective}
+ y_{P_2(a)}+y_{P_2(b)}=\frac{|X|(|X|-1)}{|X|}=|X|-1.
+\end{equation}
+Use as references the configurations $H\in\mathcal P_h$ on
+$1\le m\le h-2$ points with $G_H\succ0$. For each complete
+configuration $P$, compute $C_{H,k}(P)$ by
+\eqref{eq:coefficient-matrices}. All reference blocks use the same
+variables $y_P$. For these references and for $H=\varnothing$, denote
+the blocks by
+\begin{equation}\label{eq:primal-blocks}
+ M_k^H(y):=\sum_{P\in\mathcal P_h}y_PC_{H,k}(P),
+ \qquad 0\le k\le d.
+\end{equation}
+For the empty reference, we identify the $1\times1$ matrix with its scalar
+entry:
+\[
+ M_k^\varnothing(y)=y_{P_1}+g_k^{(n)}(a)y_{P_2(a)}
+ +g_k^{(n)}(b)y_{P_2(b)}.
+\]
+For actual normalized counts, \eqref{eq:count-quadratic} gives
+$f_k^\top M_k^H(y)f_k=S(H,k,f)/|X|\ge0$ for every weight $f$ and nonempty reference $H$.
+
+\paragraph{Primal SDP.}
+The scalar constraint below uses the empty reference. For each nonempty
+reference $H$ of order $m$, the following two matrix sums have orders
+$2^m+1$ and $2^m$, respectively. Their coefficient matrices are given
+explicitly in \eqref{eq:coefficient-matrices}.
+\begin{equation*}\tag{primal}\label{eq:primal}
+ \begin{aligned}
+ \text{maximize}\quad&1+y_{P_2(a)}+y_{P_2(b)}\\
+ \text{subject to}\quad&y_{P_1}=1,\qquad y_P\ge0\quad(P\in\mathcal P_h),\\
+ &1+g_k^{(n)}(a)y_{P_2(a)}+g_k^{(n)}(b)y_{P_2(b)}\ge0,
+ &&0\le k\le d,\\
+ &M_0^H(y)=\sum_{P\in\mathcal P_h}y_PC_{H,0}(P)\succeq0,
+ &&\text{each nonempty }H,\\
+ &M_k^H(y)=\sum_{P\in\mathcal P_h}y_PC_{H,k}(P)\succeq0,
+ &&\text{each nonempty }H,\quad1\le k\le d.
+ \end{aligned}
+\end{equation*}
+Proposition~\ref{prop:weighted-blocks} and
+\eqref{eq:empty-reference}, after division by $|X|$, give exactly these
+blocks for such a set. Allowing their counts to vary over the nonnegative
+reals gives the relaxation \eqref{eq:primal}. By
+\eqref{eq:pair-objective} its supremum is an upper bound on $|X|$.
+Write $U_h^{(d)}(n;a,b)$ for this supremum, allowing $+\infty$ if the objective
+is unbounded. We use $d=\infty$ for the program imposing the constraints in
+every degree. The block orders depend on the reference size $m$.
+
+\paragraph{Dual SDP.}
+The dual searches for $\alpha\in\R$ and a positive semidefinite matrix
+for every reference and degree. For the empty reference, put
+\[
+ Z^{\varnothing,k}:=[z^{\varnothing,k}]\in\R^{1\times1},
+ \qquad0\le k\le d.
+\]
+For every nonempty reference $H$ of order $m$, let $Z^{H,k}$ be symmetric,
+with entries $z_{ij}^{H,k}=z_{ji}^{H,k}$. Its entries and dimensions are
+\[
+ \begin{aligned}
+ Z^{H,0}&:=
+ \begin{pmatrix}z_{\star\star}^{H,0}&(z_{\star v}^{H,0})_v^\top\\
+ (z_{\star u}^{H,0})_u&(z_{uv}^{H,0})_{u,v}\end{pmatrix}
+ \in\R^{(2^m+1)\times(2^m+1)},\\
+ Z^{H,k}&:=[z_{uv}^{H,k}]_{u,v}\in\R^{2^m\times2^m},
+ \qquad1\le k\le d,\quad u,v\in\{a,b\}^m.
+ \end{aligned}
+\]
+In particular the unknowns, with their cone constraints, are
+\[
+ \alpha\in\R,\quad z^{\varnothing,k}\ge0\ (0\le k\le d),\qquad
+ Z^{H,0}\succeq0,\quad Z^{H,k}\succeq0\ (1\le k\le d).
+\]
+Here $Z^{H,0},Z^{H,k}$ range over the nonempty references. All coefficient
+matrices $C_{H,k}(P)$ are determined by the input data, with kernel values
+evaluated using \eqref{eq:kernel-gram}.
+
+For symmetric matrices $A,Z$ of the same size, write
+\[
+ \langle A,Z\rangle=\tr(AZ)=\sum_{i,j}A_{ij}Z_{ij}.
+\]
+This quantity is nonnegative when $A,Z\succeq0$. Pair each primal block with its corresponding dual matrix. Retain
+$y_{P_1}$ as a formal variable for coefficient extraction. For the empty
+reference, we obtain
+\begin{equation}\label{eq:empty-dual-pairing}
+ \begin{aligned}
+ &\sum_{k=0}^d\langle M_k^\varnothing(y),Z^{\varnothing,k}\rangle\\
+ &\qquad=\sum_{k=0}^dz^{\varnothing,k}
+ \bigl(y_{P_1}+g_k^{(n)}(a)y_{P_2(a)}+g_k^{(n)}(b)y_{P_2(b)}\bigr).
+ \end{aligned}
+\end{equation}
+For each nonempty reference,
+\[
+ \sum_{k=0}^d\langle M_k^H(y),Z^{H,k}\rangle
+ =\sum_{P\in\mathcal P_h}y_P\sum_{k=0}^d
+ \langle C_{H,k}(P),Z^{H,k}\rangle.
+\]
+For a fixed configuration $P$ of order $r$, its coefficient is computed inside $P$ by
+\begingroup\renewcommand{\arraystretch}{1.2}
+\begin{equation}\label{eq:dual-coefficients}
+ \begin{aligned}
+ &\sum_{k=0}^d\langle C_{H,k}(P),Z^{H,k}\rangle\\
+ &\quad=\frac1{|\Aut(P)|}\sum_{\phi:H\hookrightarrow P}
+ \left\{\begin{array}{@{}l@{\enspace}l@{}}
+ z_{\star\star}^{H,0},&r=m,\\[3pt]
+ 2z_{\star u}^{H,0}+\displaystyle\sum_{k=0}^d
+ Q_k^{n,m}(H_\phi;p_i,p_i)z_{uu}^{H,k},&r=m+1,\\[4pt]
+ 2\displaystyle\sum_{k=0}^d
+ Q_k^{n,m}(H_\phi;p_i,p_j)z_{uv}^{H,k},&r=m+2,\\[4pt]
+ 0,&r\notin\{m,m+1,m+2\}.
+ \end{array}\right.
+ \end{aligned}
+\end{equation}
+\endgroup
+Here $u=H_\phi^\top p_i$ and $v=H_\phi^\top p_j$ are the exterior
+labels, with $i,j$ chosen as in \eqref{eq:coefficient-matrices}. The
+factors $2$ account for the two orders of a reference--exterior pair or of
+two distinct exterior points. Since $y_P\ge0$, a bound follows if each
+coefficient in the sum of all pairings is at most its coefficient in
+\[
+ \alpha y_{P_1}-y_{P_1}-y_{P_2(a)}-y_{P_2(b)}.
+\]
+In the dual and its proof, $H$ ranges over all allowed references, including $\varnothing$.
+\begin{equation*}\tag{dual}\label{eq:dual}
+ \begin{aligned}
+ \text{minimize}\quad&\alpha\\
+ \text{subject to}\quad&Z^{H,k}\succeq0
+ \quad(H=\varnothing\text{ or a nonempty reference},\ 0\le k\le d),\\
+ &\sum_{k=0}^d\langle C_{\varnothing,k}(P),Z^{\varnothing,k}\rangle
+ +\sum_{H\ne\varnothing}\sum_{k=0}^d\langle C_{H,k}(P),Z^{H,k}\rangle\\
+ &\qquad\le\begin{cases}
+ \alpha-1,&P=P_1,\\
+ -1,&P=P_2(t),\ t\in\{a,b\},\\
+ 0,&P\text{ has at least three points},
+ \end{cases}
+ \qquad P\in\mathcal P_h.
+ \end{aligned}
+\end{equation*}
+
+\begin{proposition}[Dual certificate]\label{prop:dual-bound}
+If \eqref{eq:dual} has a feasible solution with objective $\alpha$, then
+$A(n;\{a,b\})\le\lfloor\alpha\rfloor$.
+\end{proposition}
+\begin{proof}
+Let $X$ be any nonempty set with the prescribed inner products.
+Multiply each coefficient inequality of \eqref{eq:dual} by its actual
+normalized count $y_P\ge0$ and sum over $P$. Interchanging the finite sums
+gives the pairings of $\sum_{P\in\mathcal P_h}y_PC_{H,k}(P)$ with
+$Z^{H,k}$, each nonnegative because both matrices are positive
+semidefinite. Using $y_{P_1}=1$ and \eqref{eq:pair-objective} gives
+\[
+ \begin{aligned}
+ 0&\le\sum_H\sum_{k=0}^d
+ \left\langle\sum_{P\in\mathcal P_h}y_PC_{H,k}(P),Z^{H,k}\right\rangle\\
+ &\le\alpha-1-y_{P_2(a)}-y_{P_2(b)}=\alpha-|X|.\qedhere
+ \end{aligned}
+\]
+\end{proof}
+
+\section{Nonexistence results and analytic three-point bounds}\label{sec:applications}
+\subsection{Spherical embeddings and bounds for the parameters with smallest eigenvalue \texorpdfstring{$-3$}{-3}}
+\label{sec:embedding}\label{sec:graph-results}
+Suppose that a primitive strongly regular graph with parameters
+$(v,\kappa,\lambda,\mu)$ exists. Write $A$ for its adjacency
+matrix, $I$ for the identity and $J$ for the all-ones matrix. The identity
+\[
+ A^2=(\kappa-\mu)I+(\lambda-\mu)A+\mu J
+\]
+gives the two nonprincipal eigenvalues $r>s$ as the roots of
+$x^2-(\lambda-\mu)x+(\mu-\kappa)=0$. The projection onto the
+$r$-eigenspace and its dimension are
+\[
+ E_r=\frac{A-sI-(\kappa-s)J/v}{r-s},\qquad
+ n=\tr(E_r)=\frac{-\kappa-s(v-1)}{r-s}.
+\]
+The diagonal entries of $E_r$ are $n/v$. If $e_i$ is the $i$th standard
+basis vector of $\R^v$, then $x_i=\sqrt{v/n}\,E_re_i$ is a unit vector
+in the $r$-eigenspace. Since their Gram matrix is $(v/n)E_r$, the inner
+products are constant on edges and on nonedges. Taking diagonal entries
+in $AE_r=rE_r$ and row sums in $E_rJ=0$ yields the two inner products
+\cite[Section~1.3.5]{BvM22},
+\begin{equation}\label{eq:srg-angles}
+ \langle x_i,x_j\rangle=
+ \begin{cases}
+ b=r/\kappa,&i,j\text{ adjacent},\\
+ a=-(r+1)/(v-\kappa-1),&i\ne j\text{ nonadjacent}.
+ \end{cases}
+\end{equation}
+For the parameters below, $a<b<1$, so the $x_i$ are distinct. Any feasible
+solution of \eqref{eq:dual} with objective $\alpha$ therefore gives
+\begin{equation}\label{eq:srg-exclusion}
+ v\le A(n;\{a,b\})\le\lfloor\alpha\rfloor.
+\end{equation}
+Thus a certificate with $\alpha<v$ excludes the graph. Once $(n,a,b)$
+have been computed, every constraint in the search holds for arbitrary
+spherical two-distance sets with these inner products.
+
+Koolen and Gebremichel \cite[Table~1]{KG22} list twelve candidate parameter
+sets for a primitive strongly regular graph with smallest eigenvalue $-3$,
+$v>276$ and $\mu\notin\{6,9\}$. Table~\ref{tab:main-bounds} gives the
+embedding from \eqref{eq:srg-angles} and the certified integer upper bound
+on $A(n;\{a,b\})$ at each point level $h$. The Gegenbauer cutoff is $d=5$
+throughout.
+
+\begin{table}[htbp]
+\centering\small
+\setlength{\tabcolsep}{4.1pt}
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+\multicolumn{1}{c}{$(v,\kappa,\lambda,\mu)$}&
+\multicolumn{3}{c}{Spherical embedding}&\multicolumn{5}{c}{Point level $h$}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-9}
+&$n$&$a$&$b$&$2$&$3$&$4$&$5$&$6$\\
+\midrule
+$(288,105,52,30)$&27&$-1/7$&$5/21$&433&407&389&379&371\\
+$(300,117,60,36)$&26&$-2/13$&$3/13$&381&368&358&352&348\\
+$(351,140,73,44)$&26&$-11/70$&$8/35$&377&365&357&352&\textbf{348}\\
+$(375,102,45,21)$&34&$-7/68$&$9/34$&1020&759&648&576&526\\
+$(405,132,63,33)$&30&$-1/8$&$1/4$&616&530&486&463&440\\
+$(441,88,35,13)$&44&$-13/176$&$25/88$&1579&1546&1123&940&805\\
+$(476,133,60,28)$&34&$-2/19$&$5/19$&1026&750&643&576&527\\
+$(540,147,66,30)$&35&$-5/49$&$13/49$&1062&812&683&605&548\\
+$(550,162,75,36)$&33&$-1/9$&$7/27$&906&684&596&\textbf{546}&\textbf{506}\\
+$(575,112,45,16)$&46&$-1/14$&$2/7$&1740&1682&1247&1057&897\\
+$(703,182,81,35)$&37&$-5/52$&$7/26$&1147&950&770&\textbf{662}&\textbf{592}\\
+$(1344,221,88,26)$&56&$-1/17$&$5/17$&2890&2511&1787&1585&\textbf{1307}\\
+\bottomrule
+\end{tabular}
+\caption{Certified bounds for spherical two-distance sets. Bold entries are
+strictly smaller than the required graph order $v$.}\label{tab:main-bounds}
+\end{table}
+
+\begin{proof}[Proof of Theorem~\ref{thm:nonexistence}]
+For each of the four parameter sets, $\mu>0$ and the complement parameter
+$\bar\mu=v-2\kappa+\lambda$ is also positive. Thus the graph and its complement
+would both be connected, so the primitive embedding above applies.
+In order of increasing $v$, the six-point certificates give $348<351$,
+$506<550$, $592<703$ and $1307<1344$. Each contradicts
+\eqref{eq:srg-exclusion}. The five-point certificates already suffice for
+$v=550$ and $703$, giving $546<550$ and $662<703$, respectively.
+\end{proof}
+
+\begin{corollary}\label{cor:575}
+A primitive strongly regular graph with smallest eigenvalue $-3$ and
+$\mu\notin\{6,9\}$ has at most $575$ vertices.
+\end{corollary}
+\begin{proof}
+If $v>276$, the parameters must occur in the list of Koolen and Gebremichel.
+Theorem~\ref{thm:nonexistence} excludes the four indicated rows, and the
+largest order among the other eight is $575$.
+\end{proof}
+
+\subsection{Analytic and exact three-point bounds}\label{sec:analytic}
+The graph exclusions above use computed SDP certificates. To obtain a bound directly from
+the constraints, we turn to the three-point program. The embeddings in
+Section~\ref{sec:embedding} suggest the angle line
+\begin{equation}\label{eq:spectral-line}
+ (1-a)+(b-a)s=0,\qquad s=-3\quad\Longrightarrow\quad 2a=3b-1,
+\end{equation}
+because their Gram matrix $(1-a)I+aJ+(b-a)A$ vanishes on the $s$-eigenspace.
+The short and long chords are therefore in the ratio $\sqrt{2}:\sqrt{3}$,
+corresponding to the Larman--Rogers--Seidel integer $3$ since
+$(1-b)/(1-a)=2/3$ \cite{LRS77}. We consider
+arbitrary spherical two-distance sets on this line, in a parameter range different from the four
+graph exclusions.
+
+We first determine when the three-point program is bounded for $-1<a<0<b<a^2$.
+We then select a weight and degree adapted to the angle line above. The resulting
+upper bound has a single candidate distribution at equality. We give conditions
+under which this distribution satisfies the constraints in every degree, and use
+one family of inner products to measure the gap between the SDP value and the
+geometric maximum.
+
+\paragraph{The three-point program.}
+Specialize \eqref{eq:primal} to $h=3$, initially with arbitrary $n\ge3$
+and $-1<a<b<1$. The singleton count is $y_{P_1}=1$. Write $x_t=y_{P_2(t)}$ for the pair count at
+$t\in\{a,b\}$, and $u_i=y_{P_3^{(i)}}$ for the triangle count with exactly $i$
+edges of inner product $b$ ($0\le i\le3$). A nonrealizable triangle type has count
+zero and its terms are omitted. Write
+$M_k=M_k^{P_1}(y)$; its coordinates are $\star,a,b$ for $k=0$ and $a,b$ for $k\ge1$. The empty-reference
+blocks are
+\begin{equation}\label{eq:three-point-scalar}
+ M_k^\varnothing(y)=1+g_k^{(n)}(a)x_a+g_k^{(n)}(b)x_b.
+\end{equation}
+Thus
+\begin{equation}\label{eq:three-point-program}
+ \begin{aligned}
+ U_3^{(d)}(n;a,b)=\sup\bigl\{\,&1+x_a+x_b:y_{P_1}=1,\quad y_P\ge0,\\
+ &M_k\succeq0,\quad M_k^\varnothing(y)\ge0\quad(0\le k\le d)\bigr\}.
+ \end{aligned}
+\end{equation}
+In the coordinate order $\star,a,b$, the degree-zero block is
+\[
+ M_0=\begin{pmatrix}
+  1 & x_a & x_b\\
+  x_a & x_a+u_0+u_1 & u_1+u_2\\
+  x_b & u_1+u_2 & x_b+u_2+u_3
+ \end{pmatrix}.
+\]
+For $k\ge1$, let $r_t=\sqrt{1-t^2}$ for $t\in\{a,b\}$ and write $g=g_k^{(n-1)}$.
+The entries of the symmetric matrix $M_k$ are
+\[
+\begin{aligned}
+ (M_k)_{aa}
+ &=r_a^{2k}\!\left[x_a+u_0 g\!\left(\frac{a}{1+a}\right)
+                    +u_1 g\!\left(\frac{b-a^2}{r_a^2}\right)\right],\\
+ (M_k)_{ab}=(M_k)_{ba}
+ &=(r_a r_b)^k\!\left[u_1 g\!\left(\frac{a-ab}{r_a r_b}\right)
+                     +u_2 g\!\left(\frac{b-ab}{r_a r_b}\right)\right],\\
+ (M_k)_{bb}
+ &=r_b^{2k}\!\left[x_b+u_2 g\!\left(\frac{a-b^2}{r_b^2}\right)
+                    +u_3 g\!\left(\frac{b}{1+b}\right)\right].
+\end{aligned}
+\]
+
+Actual normalized counts are feasible in the three-point program. Retaining only the
+pair counts and the empty-reference constraints gives the two-point program. Thus
+\begin{equation}\label{eq:three-point-bound}
+ A(n;\{a,b\})\le U_3^{(d)}(n;a,b)\le U_2^{(d)}(n;a,b).
+\end{equation}
+
+\paragraph{When is the three-point program bounded?}
+For $p\ge2$ and $j\ge1$, let $\xi_j^{(p)}$ be the largest zero of $g_j^{(p)}$.
+The zeros are simple and lie in $(-1,1)$; those of consecutive degrees strictly interlace
+\cite[Section~18.2(vi)]{DLMF}. In particular, $\xi_{j-1}^{(p)}$ lies strictly between the two largest
+zeros of $g_j^{(p)}$ for $j\ge2$. For a triangle with all three inner products equal to $b$, projection
+away from any vertex gives the normalized inner product $\rho=(b-b^2)/(1-b^2)=b/(1+b)$.
+
+\begin{proposition}[Finiteness of the three-point bound]\label{prop:three-point-finiteness}
+Let $n\ge3$ and $d\ge1$ be integers, and let $-1<a<0<b<a^2$. Then
+\[
+ U_3^{(d)}(n;a,b)<\infty
+ \quad\Longleftrightarrow\quad
+ \frac{b}{1+b}<\xi_d^{(n-1)}.
+\]
+\end{proposition}
+
+\begin{proof}
+Put $p=n-1$. If $\rho<\xi_d^{(p)}$, choose the least $k\le d$ with $\rho<\xi_k^{(p)}$.
+Since $\xi_1^{(p)}=0<\rho$, we have $k\ge2$ and $\xi_{k-1}^{(p)}\le\rho<\xi_k^{(p)}$.
+Thus $\rho$ lies between the two largest zeros of $g_k^{(p)}$, where $g_k^{(p)}$ is negative
+since $g_k^{(p)}(1)=1$ and the zeros are simple. If instead $\rho\ge\xi_d^{(p)}$, then
+$\rho\ge\xi_j^{(p)}$ for every $1\le j\le d$, so all $g_j^{(p)}(\rho)$ are nonnegative.
+
+First suppose that all these values are nonnegative. For any $S\ge1$, set $x_b=S$ and
+$u_3=S(S-1)$, with the other pair and triangle counts zero. The block $M_0$ is the outer
+product of $(1,0,S)^\top$ with itself. For $1\le j\le d$ the only possibly nonzero entry of $M_j$
+is $S(1-b^2)^j[1+(S-1)g_j^{(p)}(\rho)]\ge0$. The Gegenbauer addition formula at equal latitudes
+\cite[Eq.~18.18.8]{DLMF} expands $g_j^{(n)}(b^2+(1-b^2)t)$ as a nonnegative linear combination
+of $g_i^{(p)}(t)$, $0\le i\le j$ (with the circle normalization when $n=3$).
+At $t=\rho$ the argument on the left is $b$, so $g_j^{(n)}(b)\ge0$ for $0\le j\le d$.
+Hence the empty-reference inequalities hold as well. The objective $1+S$ is unbounded.
+
+Conversely, fix $k\le d$ with $g_k^{(p)}(\rho)=-c<0$. Write $D_a=(M_0)_{aa}=x_a+u_0+u_1$ and
+$D_b=(M_0)_{bb}=x_b+u_2+u_3$. Since $g_1^{(p)}(t)=t$, the $aa$ entry of $M_1$ gives
+\[
+ 0\le (1-a^2)x_a+(a-a^2)u_0+(b-a^2)u_1
+ \le (1-b)x_a-(a^2-b)D_a.
+\]
+The principal minors of $M_0$ give $x_a^2\le D_a$, $x_b^2\le D_b$, and
+$(u_1+u_2)^2\le D_aD_b$. Combining the first inequality with
+$(a^2-b)D_a\le(1-b)x_a$ yields
+\[
+ x_a\le\sqrt{D_a}\le\frac{1-b}{a^2-b}.
+\]
+The other two give $x_b\le\sqrt{D_b}$ and $u_2\le\sqrt{D_aD_b}$. After division by $(1-b^2)^k$, the $bb$ entry of $M_k$
+gives $0\le x_b+\gamma u_2-cu_3$, where $\gamma=g_k^{(p)}((a-b^2)/(1-b^2))\le1$ if the mixed
+triangle is realizable, and we may take $\gamma=0$ otherwise. Thus
+\[
+ cD_b\le(1+c)x_b+(\gamma+c)u_2\le(1+c)(1+\sqrt{D_a})\sqrt{D_b}.
+\]
+This bounds $D_b$ and hence the objective $1+x_a+x_b$.
+\end{proof}
+
+On the line $2a=3b-1$, the hypothesis $0<b<a^2$ holds for $0<b<1/9$.
+Since $\xi_3^{(n-1)}=\sqrt{3/(n+1)}$, the criterion becomes
+\[
+ U_3^{(3)}(n;a,b)<\infty\quad\Longleftrightarrow\quad
+ 3+6b-(n-2)b^2>0.
+\]
+Thus, on this interval, the sign of the denominator in the cubic bound below
+determines precisely when the degree-three program is bounded.
+
+\paragraph{A bound from two blocks.}
+We derive an explicit upper bound by combining inequalities from $M_0\succeq0$ and
+$M_k\succeq0$ for some $k\ge1$. The argument generalizes the proof of Okuda and Yu
+\cite[Proposition~3.5]{OY16} for equiangular lines to arbitrary two-distance labels, degrees, and weights.
+
+Write
+\[
+ S=x_a+x_b,\qquad T=\sum_{i=0}^3\binom3i u_i.
+\]
+For actual normalized counts, $S$ and $T$ are the normalized ordered-pair and ordered-triple
+counts, respectively. The factors $\binom3i=6/|\Aut(P_3^{(i)})|$ account for all labelings of
+each triangle type.
+
+\begin{proposition}[A weighted three-point bound]\label{prop:weighted-three-point}
+Let $n\ge3$ and $-1<a<b<1$, and assume at least one triangle type is realizable.
+Fix an integer $k\ge1$ and a weight $f:\{a,b\}\to\R$. With $f_k=(f(a),f(b))^\top$, define
+the largest pair coefficient $p$ and the largest normalized triangle coefficient $c$ by
+\begin{equation}\label{eq:weighted-coefficients}
+ \begin{aligned}
+ p&=\max_{t\in\{a,b\}} f(t)^2(1-t^2)^k,\\
+ c_i&=\frac{f_k^\top C_{P_1,k}(P_3^{(i)})f_k}{\binom3i},
+ &c&=\max_{\substack{0\le i\le3\\P_3^{(i)}\in\mathcal P_3}} c_i.
+ \end{aligned}
+\end{equation}
+If $c<0$, then for every $d\ge k$, including $d=\infty$,
+\begin{equation}\label{eq:weighted-comparison-bound}
+ U_3^{(d)}(n;a,b)\le2-\frac pc.
+\end{equation}
+For any feasible distribution attaining the bound, $T=S(S-1)$. A positive pair count requires its coefficient to equal
+$p$, and a positive triangle count $u_i$ requires $c_i=c$.
+\end{proposition}
+\begin{proof}
+Adding the $a,b$ coordinates of $M_0$ gives
+\begin{equation}\label{eq:three-point-aggregate}
+ M_0\succeq0\quad\Longrightarrow\quad
+ \begin{pmatrix}1&S\\S&S+T\end{pmatrix}\succeq0\quad\Longrightarrow\quad T\ge S(S-1).
+\end{equation}
+By \eqref{eq:coefficient-matrices}, the pair coefficient of $f_k^\top M_k f_k$ is $f(t)^2(1-t^2)^k$, while $c_i$ is the weighted kernel averaged
+over the three reference vertices of $P_3^{(i)}$. Summing over realizable triangle types, nonnegativity
+of the counts and $c<0$ give
+\begin{equation}\label{eq:triangle-bound-chain}
+ \begin{aligned}
+ 0\le f_k^\top M_k f_k
+ &=\sum_{t\in\{a,b\}} f(t)^2(1-t^2)^k x_t
+   +\sum_i\binom3i c_i u_i\\
+ &\le pS+cT\le pS+cS(S-1).
+ \end{aligned}
+\end{equation}
+For $S>0$, division by $S$ gives $0\le p+c(S-1)$. Since $c<0$, the objective satisfies
+$1+S\le2-p/c$. The same bound holds when $S=0$.
+
+If the bound is attained, then $S-1=-p/c$, so $pS+cS(S-1)=0$. Hence equality must hold
+throughout \eqref{eq:triangle-bound-chain}. Thus a pair type can have positive count only
+if its coefficient equals $p$, and a triangle type can have positive count only if $c_i=c$.
+Moreover, since $c<0$, equality in the last inequality requires $T=S(S-1)$.
+\end{proof}
+
+\paragraph{Choosing the cubic kernel and constant weight.}
+For $a=-\alpha$, $b=\alpha$, the choice $k=3$, $f(t)=t$ in
+\eqref{eq:weighted-comparison-bound} recovers the bound of Okuda and Yu
+\cite[Theorem~2.1]{OY16} in its stated parameter range when all four triangle types
+are realizable.
+For $a=(3b-1)/2$ and $0<b<1/5$, we instead take $k=3$ and $f(a)=f(b)=1$.
+Since
+\[
+ a^2-b^2=\frac{(1-b)(1-5b)}4>0,
+\]
+the coefficient of $x_b$ is strictly larger than that of $x_a$.
+For $P_3^{(3)}$, projecting the two remaining vectors onto the orthogonal complement
+of the reference vector and normalizing them gives the inner product
+\begin{equation}\label{eq:projected-small-angles}
+ \rho=\frac{b-b^2}{1-b^2}=\frac{b}{1+b}.
+\end{equation}
+Consequently,
+\begin{equation}\label{eq:all-b-coefficient}
+ p=(1-b^2)^3,\qquad c_3=(1-b^2)^3 g_3^{(n-1)}(\rho).
+\end{equation}
+All four triangle types are realizable for $n\ge3$. Indeed, $|a|,|b|<1/2$, so
+their Gram matrices are strictly diagonally dominant and positive definite.
+If
+\begin{equation}\label{eq:constant-comparisons}
+ c_0,c_1,c_2<c_3<0,
+\end{equation}
+then $c=c_3$ and Proposition~\ref{prop:weighted-three-point} gives
+$2-p/c_3=2-1/g_3^{(n-1)}(\rho)$ as an upper bound.
+After substituting $a=(3b-1)/2$, each difference $c_i-c_3$ $(i=0,1,2)$
+is affine in $1/(n-2)$, with a positive coefficient of $1/(n-2)$.
+Solving $c_i<c_3$ for $1/(n-2)$ gives the respective upper thresholds
+\[
+ \begin{aligned}
+ R_0(b)&=\frac{27-243b+729b^2-665b^3}{12b(97-211b)},\\
+ R_1(b)&=\frac{17-171b+675b^2-969b^3}{24(5+48b-141b^2)},\\
+ R_2(b)&=\frac{1-6b+12b^2-38b^3}{9(1+4b-16b^2)}.
+ \end{aligned}
+\]
+The condition $c_3<0$ supplies the lower threshold.
+
+\begin{theorem}[A cubic three-point bound]\label{thm:constant-cubic}
+Let $n\ge3$ be an integer, $0<b<1/5$, and $a=(3b-1)/2$. Suppose that
+\[
+ \frac{b^2}{3+6b}<\frac1{n-2}<\min_{0\le i\le2}R_i(b).
+\]
+For every $d\in\{3,4,\ldots\}\cup\{\infty\}$,
+\begin{equation}\label{eq:cubic-bound}
+ \begin{aligned}
+ U_3^{(d)}(n;a,b)\le B(n,b)&:=2-\frac1{g_3^{(n-1)}\!\left(\frac b{1+b}\right)}\\
+ &=2+\frac{(n-2)(1+b)^3}{b[3+6b-(n-2)b^2]}.
+ \end{aligned}
+\end{equation}
+A feasible distribution can attain $B(n,b)$ only if every count involving the
+inner product $a$ vanishes.
+The geometric maximum satisfies $A(n;\{a,b\})<B(n,b)$.
+\end{theorem}
+\begin{proof}
+For a reference vertex $h_1$, write $u=\langle h_1,x\rangle$,
+$v=\langle h_1,y\rangle$ and $t=\langle x,y\rangle$.
+Using the cubic Gegenbauer polynomial, we obtain
+\begin{equation}\label{eq:projected-cubic}
+ \begin{aligned}
+ Q_3(u,v,t)&:=Q_3^{n,1}((h_1);x,y)\\
+ &=\frac{(n+1)(t-uv)^3-3(1-u^2)(1-v^2)(t-uv)}{n-2}.
+ \end{aligned}
+\end{equation}
+For the constant weight, averaging over the three reference vertices gives
+\begin{equation}\label{eq:triangle-coefficient-average}
+ \begin{array}{c c}
+ \toprule
+ i & c_i\\
+ \midrule
+ 0&Q_3(a,a,a)\\
+ 1&[Q_3(a,a,b)+2Q_3(a,b,a)]/3\\
+ 2&[Q_3(b,b,a)+2Q_3(a,b,b)]/3\\
+ 3&Q_3(b,b,b)\\
+ \bottomrule
+ \end{array}
+\end{equation}
+Since $(n+1)/(n-2)=1+3/(n-2)$, substituting $a=(3b-1)/2$
+and collecting the constant and $1/(n-2)$ terms gives
+\begin{equation}\label{eq:cubic-coefficient-differences}
+ \begin{aligned}
+ c_0-c_3&=\frac{3b(97-211b)(1-b)^3}{16}
+          \left[\frac1{n-2}-R_0(b)\right],\\
+ c_1-c_3&=\frac{(5+48b-141b^2)(1-b)^3}{8}
+          \left[\frac1{n-2}-R_1(b)\right],\\
+ c_2-c_3&=\frac{3(1+4b-16b^2)(1-b)^3}{8}
+          \left[\frac1{n-2}-R_2(b)\right].
+ \end{aligned}
+\end{equation}
+All three factors preceding the brackets are positive for $0<b<1/5$.
+Thus the right-hand inequality in the hypothesis is equivalent to $c_i<c_3$ for $i=0,1,2$.
+Moreover,
+\[
+ g_3^{(n-1)}(\rho)=-\frac{b[3+6b-(n-2)b^2]}{(n-2)(1+b)^3},
+\]
+so the left-hand inequality is equivalent to $c_3<0$.
+
+By \eqref{eq:all-b-coefficient} and Proposition~\ref{prop:weighted-three-point},
+\[
+ U_3^{(d)}(n;a,b)\le 2-\frac p{c_3}
+ =2-\frac1{g_3^{(n-1)}(\rho)}=B(n,b).
+\]
+The strict pair and triangle coefficient comparisons give the stated equality conditions
+by the same proposition.
+
+If an actual point set $X$ attained $B(n,b)$, all its distinct pairs would have inner product
+$b$. Its Gram matrix would be $(1-b)I+bJ\succ0$, so $|X|\le n$. On the other hand,
+$0<\rho<1/6$ and $g_3^{(n-1)}(\rho)<0$ give
+\[
+ 0<\rho[3-(n+1)\rho^2]<3\rho<1,\qquad
+ B(n,b)=2+\frac{n-2}{\rho[3-(n+1)\rho^2]}>n.
+\]
+This proves $A(n;\{a,b\})<B(n,b)$, or equivalently
+$A(n;\{a,b\})\le\lceil B(n,b)\rceil-1$.
+\end{proof}
+
+The expression for $B(n,b)$ agrees algebraically with the second branch of the
+Okuda--Yu equiangular bound \cite[Theorem~2.1]{OY16}. Here the constant weight proves
+it on the unequal-angle line $2a=3b-1$.
+
+\paragraph{From the upper bound to an exact value.}
+At equality in Theorem~\ref{thm:constant-cubic}, the only pair and triangle
+counts that can be positive are $x_b$ and $u_3$. Thus $S=x_b$, $T=u_3$, and
+equality in \eqref{eq:three-point-aggregate} leaves a single candidate:
+\begin{equation}\label{eq:all-b-candidate}
+ \begin{gathered}
+ S=B(n,b)-1,\qquad y_{P_1}=1,\qquad (x_a,x_b)=(0,S),\\
+ (u_0,u_1,u_2,u_3)=(0,0,0,S(S-1)).
+ \end{gathered}
+\end{equation}
+It remains to verify that this candidate is feasible. Substitution gives
+\begin{equation}\label{eq:all-b-blocks}
+ \begin{aligned}
+ M_k^\varnothing(y)&=1+Sg_k^{(n)}(b) &&(k\ge0),\\
+ M_0&=(1,0,S)^\top(1,0,S),\\
+ M_k&=\diag\!\left(0,\;S(1-b^2)^k[1+(S-1)g_k^{(n-1)}(\rho)]\right) &&(k\ge1).
+ \end{aligned}
+\end{equation}
+Thus $M_0\succeq0$ automatically, and feasibility in every degree reduces to the two scalar families
+\begin{equation}\label{eq:all-b-scalar-conditions}
+ \begin{aligned}
+ 1+Sg_k^{(n)}(b)&\ge0 &&(k\ge0),\\
+ 1+(S-1)g_k^{(n-1)}(\rho)&\ge0 &&(k\ge1).
+ \end{aligned}
+\end{equation}
+Since $S-1=-1/g_3^{(n-1)}(\rho)>0$, the second family is equivalent to
+$g_k^{(n-1)}(\rho)\ge g_3^{(n-1)}(\rho)$ for every $k\ge1$. In particular, at degree two,
+\begin{equation}\label{eq:projected-quadratic-cubic}
+ g_2^{(n-1)}(\rho)-g_3^{(n-1)}(\rho)=\frac{(n+2)b^2-1}{(n-2)(1+b)^3},
+\end{equation}
+so $(n+2)b^2\ge1$ is necessary for the candidate to be feasible whenever $d\ge3$.
+
+To control the remaining degrees, we use a fourth-moment estimate from the Laplace representation
+of Gegenbauer polynomials. As shown below, the additional condition
+\[
+ (n-2)b^2+6b\le3
+\]
+allows us to control all degrees $k\ge4$ simultaneously, both before and after projection.
+
+\begin{theorem}[Exact three-point value]\label{thm:exact-three}
+Under the hypotheses of Theorem~\ref{thm:constant-cubic}, assume further that
+\begin{equation}\label{eq:exact-three-conditions}
+ (n+2)b^2\ge1,\qquad (n-2)b^2+6b\le3.
+\end{equation}
+Then, for every $d\in\{3,4,\ldots\}\cup\{\infty\}$,
+\begin{equation}\label{eq:exact-three-value}
+ U_3^{(d)}(n;a,b)=B(n,b).
+\end{equation}
+The unique maximizing distribution is \eqref{eq:all-b-candidate}.
+\end{theorem}
+\begin{proof}
+\emph{Controlling every degree.} To verify \eqref{eq:all-b-scalar-conditions}, we show that the
+cubic attains the minimum over all Gegenbauer degrees both before and after projection.
+
+For an integer $q\ge3$, let $V$ be the first coordinate of a uniformly distributed point on
+$S^{q-2}\subset\R^{q-1}$. Its probability density is
+\[
+ p_q(v)=\frac{\Gamma((q-1)/2)}{\sqrt{\pi}\,\Gamma((q-2)/2)}(1-v^2)^{(q-4)/2},
+ \qquad -1<v<1.
+\]
+For any integrable function $F$, write
+\[
+ \mathbb E F(V)=\int_{-1}^1 F(v)p_q(v)\,dv.
+\]
+For $-1\le t\le1$, the Laplace representation \cite[Eq.~18.10.4]{DLMF} gives
+\[
+ g_k^{(q)}(t)=\mathbb E z^k,\qquad z=t+i\sqrt{1-t^2}\,V,
+\]
+where $i$ is the imaginary unit. Since
+\[
+ |z|^2=t^2+(1-t^2)V^2\le1,
+\]
+and
+\[
+ \mathbb E V^2=\frac{1}{q-1},\qquad \mathbb E V^4=\frac{3}{(q-1)(q+1)},
+\]
+we obtain, for every $k\ge4$,
+\begin{equation}\label{eq:gegenbauer-fourth-moment}
+ \begin{aligned}
+ |g_k^{(q)}(t)|&\le\mathbb E|z|^k\le\mathbb E|z|^4\\
+ &=t^4+\frac{2t^2(1-t^2)}{q-1}+\frac{3(1-t^2)^2}{(q-1)(q+1)}.
+ \end{aligned}
+\end{equation}
+Adding $g_3^{(q)}(t)$ to this upper bound and factoring gives
+\begin{equation}\label{eq:fourth-moment-factorization}
+ |g_k^{(q)}(t)|+g_3^{(q)}(t)
+ \le\frac{(1+t)(qt-1)((q-2)t^2+6t-3)}{(q-1)(q+1)}.
+\end{equation}
+For degree two,
+\[
+ g_2^{(q)}(t)-g_3^{(q)}(t)=\frac{(1-t)((q+2)t^2+2t-1)}{q-1}.
+\]
+Together with $g_0^{(q)}(t)=1$ and $g_1^{(q)}(t)=t$, these formulas give $g_k^{(q)}(t)\ge
+g_3^{(q)}(t)$ for every $k\ge0$ whenever
+\[
+ \begin{gathered}
+ 0<t<1,\qquad g_3^{(q)}(t)<0,\qquad qt>1,\\
+ (q+2)t^2+2t\ge1,\qquad (q-2)t^2+6t\le3.
+ \end{gathered}
+\]
+By \eqref{eq:exact-three-conditions} and $0<b<1/5$, we have $n>23$ and
+\[
+ (n-2)b\ge\frac{1}{b}-4b>1.
+\]
+Thus $n,n-1\ge3$, $nb>1$ and $(n-1)\rho>1$. The two quadratic inequalities hold for $(q,t)=(n,b)$
+by \eqref{eq:exact-three-conditions}. For $(q,t)=(n-1,\rho)$, they reduce to $(n+2)b^2\ge1$
+and $nb^2\le3$, respectively. The latter follows from $nb^2\le3-6b+2b^2<3$. Furthermore,
+\[
+ 3-(n+2)b^2\ge6b-4b^2>0,
+\]
+so $g_3^{(n)}(b)<0$, while $g_3^{(n-1)}(\rho)<0$ follows from the hypotheses of
+Theorem~\ref{thm:constant-cubic}. We have therefore proved
+\begin{equation}\label{eq:all-degree-minima}
+ g_k^{(n)}(b)\ge g_3^{(n)}(b),\qquad
+ g_k^{(n-1)}(\rho)\ge g_3^{(n-1)}(\rho)\qquad (k\ge0).
+\end{equation}
+
+\emph{Feasibility of the candidate.} Theorem~\ref{thm:constant-cubic} gives the upper bound
+$B(n,b)$, and \eqref{eq:all-b-candidate} is the only distribution that can attain it.
+By \eqref{eq:all-b-blocks}, $M_0\succeq0$. Since $S-1=-1/g_3^{(n-1)}(\rho)>0$,
+\eqref{eq:all-degree-minima} gives
+\[
+ 1+(S-1)g_k^{(n-1)}(\rho)\ge1+(S-1)g_3^{(n-1)}(\rho)=0\qquad(k\ge1).
+\]
+For the empty-reference constraints, substituting $S=B(n,b)-1$ and simplifying gives
+\begin{equation}\label{eq:empty-cubic-slack}
+ \begin{aligned}
+ 1+Sg_k^{(n)}(b)&\ge1+Sg_3^{(n)}(b)\\
+ &=\frac{3(1+b)(nb-1)((n+2)b^2-1)}{(n-1)[3+6b-(n-2)b^2]}\\
+ &\ge0\qquad(k\ge0),
+ \end{aligned}
+\end{equation}
+where the last inequality follows from $nb>1$, \eqref{eq:exact-three-conditions} and the hypotheses
+of Theorem~\ref{thm:constant-cubic}. Thus the candidate is feasible in every degree. It attains
+$B(n,b)$, proving \eqref{eq:exact-three-value} and uniqueness.
+\end{proof}
+
+\paragraph{Comparison with the geometric maximum.}
+Theorem~\ref{thm:exact-three} allows us to compare the exact three-point value with
+the largest spherical set. Geometric asymptotics for fixed inner products in this
+range are known \cite[Theorem~1.12(a)]{JTTYZ23}. Here we choose varying inner
+products so that $\rho=b/(1+b)=1/\sqrt{n-1}$, which simplifies the cubic.
+A lift to equiangular lines of absolute inner product $1/5$ gives the geometric comparison.
+
+\begin{corollary}\label{cor:geometric-gap}
+For each integer $n\ge65$, let
+$b_n=(\sqrt{n-1}-1)^{-1}$ and $a_n=(3b_n-1)/2$. For every cutoff $d\ge3$,
+including $d=\infty$,
+\[
+ U_3^{(d)}(n;a_n,b_n)
+ =2+\frac{(n-1)^{3/2}}{2}.
+\]
+As $n\to\infty$,
+\begin{equation}\label{eq:geometric-gap}
+ A(n;\{a_n,b_n\})=\frac32 n+O(1),\qquad
+ \frac{U_3^{(\infty)}(n;a_n,b_n)}{A(n;\{a_n,b_n\})}
+ \sim\frac{\sqrt n}{3}.
+\end{equation}
+\end{corollary}
+\begin{proof}
+Put $\tau=\sqrt{n-1}\ge8$, $b=b_n$ and $a=a_n$, so $b\le1/7$ and
+$(n-2)b^2=1+2b$. We first check the coefficient conditions of
+Theorem~\ref{thm:constant-cubic}. On $0<b\le1/7$ the three fractions $R_i$ decrease.
+For $R_0$ and $R_1$, the positive numerators decrease and the denominators increase.
+For $R_2=N/D$, the displayed polynomials give $0<N\le1$, $N'\le-2$, $D\ge9$
+and $D'\ge-6$, so $N'D-ND'<0$. Hence
+\[
+ \min_{0\le i\le2}R_i(b)\ge\min_{0\le i\le2}R_i(1/7)
+ =\frac{151}{9240}>\frac1{63}\ge\frac1{n-2}.
+\]
+The lower threshold follows from $1/(n-2)=b^2/(1+2b)>b^2/(3+6b)$.
+The additional conditions of Theorem~\ref{thm:exact-three} hold because
+$(n+2)b^2=1+2b+4b^2>1$ and $(n-2)b^2+6b=1+8b\le15/7<3$.
+Now $\rho=1/\tau$ and $g_3^{(n-1)}(\rho)=-2/\tau^3$, so
+\eqref{eq:cubic-bound} and \eqref{eq:exact-three-value} give the stated three-point value.
+
+For the geometric upper bound, the lift
+\[
+ x\longmapsto\frac{(2x,\sqrt{1-5b})}{\sqrt{5(1-b)}}\in S^n
+\]
+sends the inner products $a,b$ to $-1/5,1/5$, respectively. The lifted
+vectors span distinct equiangular lines in $\R^{n+1}$.
+The fixed-angle bound for absolute inner product $1/5$ \cite{CKLY22}
+gives at most $\lfloor3n/2\rfloor$ such lines for all sufficiently large $n$
+(see also \cite[Theorem~1.3]{JTTYZ23}, since the spectral radius order of $2$ is $3$).
+For a lower bound, choose three unit vectors of mutual inner product $-1/2$ in
+each of $\lfloor(n-1)/2\rfloor$ mutually orthogonal planes, and a unit vector
+$e_0$ perpendicular to all these planes. Replacing each chosen vector $u$ by
+$\sqrt{1-b}\,u+\sqrt b\,e_0$ gives inner product $a$ within each triple and $b$
+between triples. Hence
+\[
+ 3\lfloor(n-1)/2\rfloor\le A(n;\{a,b\})\le\lfloor3n/2\rfloor
+\]
+for all sufficiently large $n$. The ratio follows from the exact three-point value.
+\end{proof}
+
+For analytic asymptotic bounds from the second level of the full Lasserre
+hierarchy for equiangular lines, see \cite{dLCdMK23}.
+
+\subsection{Further discussion}
+\label{sec:discussion}
+
+One goal is to turn individual SDP exclusions into nonexistence results for parameter families.
+For embedding data $(n(t),a(t),b(t))$, an explicit SDP bound $F(t)$ would suffice if
+\[
+ A(n(t);\{a(t),b(t)\})\le F(t)<v(t)
+\]
+throughout the family. Our four exclusions were obtained from five- and six-point bounds,
+where parameter-dependent certificates are harder to find. Section~\ref{sec:analytic}
+shows how a choice of weight and degree can determine the three-point value for
+particular angles. At higher point levels, a question suggested by this example is
+which reference configurations and degrees suffice to bring the bound below the
+required graph order.
+
+We made exploratory checks of prescribed three-point counts for candidates with $v<10^6$
+passing the Krein conditions and standard absolute bounds. For the degrees tested, every candidate excluded by these checks was already ruled out
+by either the applicable $\binom{n+1}{2}$ bound~\cite{M09,N81} or the scalar Gegenbauer
+constraints.
+
+A complementary direction is to impose linear relations among higher-order subgraph
+counts arising from strong regularity. Kov\'a\v cikov\'a~\cite[Chapters~3--4]{K15} studied such identities and their
+interaction with Gegenbauer positivity. The bounds proved here use only spherical constraints.
+Our initial four-point experiments with SRG identities yielded no further exclusions among
+the Brouwer-table candidates tested. Liao, Wang, Yu and Cai \cite{LWYC26}
+subsequently combined higher-point blocks with counting identities for larger
+configurations.
+
+\section*{Acknowledgments}
+
+We thank Zilin Jiang for suggesting the use of semidefinite programming to study existence
+questions for strongly regular graphs, and Jun-Zhi Huang for early discussions and help
+with the first implementation. We thank de Laat, Caluza Machado, de Oliveira Filho and
+Vallentin for making their code available~\cite{dLCdOV22}.
+
+\appendix
+\section{Five-point certificates and exact verification}\label{app:certificates}
+% Begin certificate_appendix.tex
+\subsection{A five-point certificate for the 550-vertex case}
+\label{sec:five-point}
+For $(v,\kappa,\lambda,\mu)=(550,162,75,36)$ the spherical input is
+$(n,a,b)=(33,-1/9,7/27)$. Take point level $h=5$ and Gegenbauer cutoff
+$d=5$. To specify every variable in \eqref{eq:dual}, we need only list
+the reference configurations on at most $h-2=3$ points. The display
+below specifies their Gram matrices: $[1]$ denotes the one-point Gram
+matrix, and a tuple for $m=2$ or $3$ gives the strict upper triangle of
+$G_H$, read row by row in the fixed order of the reference points.
+
+\begin{center}
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}clcc@{}}
+\toprule
+$m$ & Gram data $G_H$ & order of $Z^{H,0}$ &
+order of $Z^{H,k}$, $1\le k\le5$ \\
+\midrule
+0 & $\varnothing$ & 1 & 1 \\
+1 & $[1]$ & 3 & 2 \\
+2 & $(a)$, $(b)$ & 5 & 4 \\
+3 & $(a,a,a)$, $(a,a,b)$, $(a,b,b)$, $(b,b,b)$ & 9 & 8 \\
+\bottomrule
+\end{tabular}
+\end{center}
+For the seven nonempty reference configurations represented above, the
+complete set of dual unknowns is
+\[
+\begin{aligned}
+ &\alpha\in\mathbb R,\qquad
+   z^{\varnothing,0},\ldots,z^{\varnothing,5}\ge0,\\
+ &Z^{H,0}\succeq0,\qquad Z^{H,1},\ldots,Z^{H,5}\succeq0
+   \qquad(\text{each nonempty }H).
+\end{aligned}
+\]
+For the one-point reference $H$, $Z^{H,0}$ has indices $\star,a,b$, and
+$Z^{H,1},\ldots,Z^{H,5}$ have indices $a,b$. There are $6+7\cdot6=48$
+positive semidefinite blocks including the scalars, and $1{,}058$ scalar
+unknowns when each upper-triangular entry and $\alpha$ are counted once.
+
+There are $1+2+4+11+34=52$ coefficient inequalities, one for each
+configuration $P\in\mathcal P_5$. The supplementary certificate guide gives a rational rank-one expansion for
+each block of this five-point certificate and reports the check of all $52$
+inequalities. The accompanying Python verifier reconstructs their coefficients
+from the embedding data. The resulting bound is
+\[
+ A(33;\{-1/9,7/27\})\le546<550.
+\]
+
+\subsection{Implementation and exact verification}
+\label{sec:verification}
+The Python implementation used for the first version of this paper constructs the
+SDP in the framework of de Laat et al.\ \cite{dLCdOV22} and uses
+SDPA-GMP~\cite{N10} for the numerical search. The authors' \href{https://github.com/Wideep886/Nonexistence_of_strongly_regular_graphs_via_multipoint_spherical_semidefinite_bounds}{repository}
+preserves the first manuscript, its code and its four six-point certificates
+under \texttt{arxiv\_v1/}. For the present formulation, the \texttt{certificates/}
+directory contains the exact witnesses for Table~\ref{tab:main-bounds}, a Python
+verifier and a guide to the four exclusions.
+
+\begin{figure}[htbp]
+\centering
+\begingroup
+\setlength{\unitlength}{1mm}
+\setlength{\fboxsep}{1mm}
+\setlength{\fboxrule}{0.3pt}
+\begin{picture}(115,52)
+\put(0,42){\makebox(0,0)[lb]{\fcolorbox{black!35}{blue!4}{%
+  \parbox[c][6.8mm][c]{65mm}{\centering\small
+  \textbf{Assemble the dual SDP}\\
+  Compute the coefficients from $(n,a,b,h,d)$}}}}
+\put(33.6,42){\vector(0,-1){5}}
+\put(0,28){\makebox(0,0)[lb]{\fcolorbox{black!35}{blue!4}{%
+  \parbox[c][6.8mm][c]{65mm}{\centering\small
+  \textbf{Search for a certificate}\\
+  Recover rational $\alpha$ and $Z^{H,k}$}}}}
+\put(33.6,28){\vector(0,-1){5}}
+\put(0,14){\makebox(0,0)[lb]{\fcolorbox{black!35}{green!5}{%
+  \parbox[c][6.8mm][c]{65mm}{\centering\small
+  \textbf{Verify in rational arithmetic}\\
+  Check PSD blocks and the rows of \eqref{eq:dual}}}}}
+\put(33.6,14){\vector(0,-1){5}}
+\put(0,0){\makebox(0,0)[lb]{\fcolorbox{black!35}{green!10}{%
+  \parbox[c][6.8mm][c]{65mm}{\centering\small
+  \textbf{Certified upper bound}\\
+  $A(n;\{a,b\})\le\lfloor\alpha\rfloor$}}}}
+\put(77,14){\makebox(0,0)[lb]{\fcolorbox{black!35}{orange!8}{%
+  \parbox[c][6.8mm][c]{34mm}{\centering\small
+  \textbf{Supplied certificate}\\
+  Read $\alpha$ and $Z^{H,k}$}}}}
+\put(77,18.5){\vector(-1,0){9.8}}
+\end{picture}
+\endgroup
+\caption{Searching for and verifying a spherical two-distance bound.}
+\label{fig:verification-workflow}
+\end{figure}
+
+Figure~\ref{fig:verification-workflow} describes the computation in the present
+configuration-count formulation. We implemented the coefficient matrices of
+Proposition~\ref{prop:weighted-blocks} in Python with assistance from OpenAI's
+GPT models for coding and debugging.
+CVXPY~\cite{AVDB18,DB16} expresses the matrix and coefficient inequalities,
+and Clarabel~\cite{GC24} solves the resulting conic program.
+NumPy~\cite{H20} scales the matrix variables to improve numerical
+conditioning, and SciPy~\cite{V20} stores the coefficient maps as sparse
+matrices. The distributed search script assembles the sparse conic system and
+calls Clarabel directly. For each displayed integer bound $B$ in
+Table~\ref{tab:main-bounds}, it recovers a feasible rational dual solution
+with objective below $B+1$.
+
+The verifier reconstructs the coefficients from $(n,a,b,h,d)$ in
+Python's rational arithmetic and checks every dual inequality. It checks that each pivot is nonnegative, taking a Schur
+complement at a positive pivot and requiring the corresponding row to vanish at a zero pivot.
+
+% End certificate_appendix.tex
+
+% Begin brouwer_appendix.tex
+% Original Appendix C, transcribed without changing any tabulated value.
+\section{Excluded rows in the Brouwer parameter tables}
+\label{app:brouwer}\label{app:excluded-rows}
+Table~\ref{tab:excluded-rows} lists precisely the parameter rows in the
+Brouwer snapshot of 28 November 2026 \cite{B26}, through $v=1300$, for
+which our six-point upper bound is strictly smaller than $v$. This is the
+nonexistence-only extract of the full two- through six-point table, available
+in PDF and CSV in the \texttt{reproduction/} directory. We take the
+rows marked open or nonexistent in that snapshot and include their complements.
+This gives $3{,}265$ parameter rows, arranged in $1{,}730$
+complement classes. Of its $650$ rows marked nonexistent, our six-point
+certificates exclude $292$ rows, or $146$ complement classes. The same
+$292$ are the excluded rows among the entire $3{,}265$-row catalog. The
+separate $1344$-vertex case of Theorem~\ref{thm:nonexistence} lies beyond
+this snapshot's cutoff and remains displayed in Table~\ref{tab:main-bounds}.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Parameter rows}&\multicolumn{2}{c}{Complement classes}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Group&Total&Excluded&Total&Excluded\\
+\midrule
+Brouwer nonexistence rows&650&292&390&146\\
+All catalogued rows through $v=1300$&3265&292&1730&146\\
+Pass Krein and both absolute tests&2981&8&1588&4\\
+\bottomrule
+\end{tabular}
+\caption{Six-point exclusion counts in the 28 November 2026 snapshot.
+The absolute tests use the dimensions $n_r,n_s$ of the two nonprincipal eigenspaces:
+$2v\le n_r(n_r+3)$ and $2v\le n_s(n_s+3)$.}
+\label{tab:excluded-counts}
+\end{table}
+
+The four complement classes excluded in the last row of Table~\ref{tab:excluded-counts}
+are represented by $(351,140,73,44)$, $(550,162,75,36)$,
+$(703,182,81,35)$ and $(841,200,87,35)$. Their six-point upper bounds are
+respectively $348,506,592,668$. For the 841-vertex case the embedding has $n=40$ and $a+b>0$, so the
+strengthened absolute bound gives $v\le\binom{41}{2}=820$~\cite{M09,N81}. At point levels $2,3,4,5,6$ the numbers
+of excluded parameter rows are, respectively, $272,274,282,290,292$;
+these are cumulative counts under the displayed certified upper bounds.
+
+Every bound in Table~\ref{tab:excluded-rows} uses the same embedding
+$(n,a,b)$ at each point level and Gegenbauer cutoff $d=5$. The column
+$E$ records the chosen spectral projection, $E_r$ or $E_s=I-J/v-E_r$,
+and $\theta$ is the corresponding adjacency eigenvalue. The inner products are ordered as $a<b$; in
+an $E_s$-embedding, graph edges correspond to $a$. A red parameter tuple and red bold bound mark the
+first point level that excludes that row. The two members of every
+complement class appear in consecutive rows, without a page break between
+them. The $292$ rows are supported by $146$ distinct six-point rational
+dual certificates, all checked in exact arithmetic.
+
+\begingroup
+\definecolor{exclusionred}{HTML}{91232C}
+\small
+\setlength{\tabcolsep}{3.2pt}
+\setlength{\LTcapwidth}{0.94\textwidth}
+\renewcommand{\arraystretch}{1.0}
+\begin{longtable}{@{}lrrrcrrrrrr@{}}
+\caption{Certified two- to six-point bounds for the $292$ parameter rows
+excluded in the Brouwer snapshot through $v=1300$.}
+\label{tab:excluded-rows}\\
+\toprule
+$(v,\kappa,\lambda,\mu)$&$n$&$a$&$b$&$E$&$\theta$&$2$&$3$&$4$&$5$&$6$\\
+\midrule
+\endfirsthead
+\caption[]{Certified two- to six-point bounds for the $292$ parameter rows
+excluded in the Brouwer snapshot through $v=1300$ (continued).}\\
+\toprule
+$(v,\kappa,\lambda,\mu)$&$n$&$a$&$b$&$E$&$\theta$&$2$&$3$&$4$&$5$&$6$\\
+\midrule
+\endhead
+\multicolumn{11}{r}{\small Continued on the next page}\\
+\endfoot
+\bottomrule
+\endlastfoot
+\textcolor{exclusionred}{$(28,9,0,4)$}&6&$-5/9$&$2/9$&$E_s$&$-5$&\textcolor{exclusionred}{\textbf{19}}&16&16&16&16\\*
+\textcolor{exclusionred}{$(28,18,12,10)$}&6&$-5/9$&$2/9$&$E_r$&$4$&\textcolor{exclusionred}{\textbf{19}}&16&16&16&16\\[1.2pt]
+\textcolor{exclusionred}{$(50,21,4,12)$}&7&$-3/7$&$2/7$&$E_s$&$-9$&\textcolor{exclusionred}{\textbf{28}}&27&27&27&27\\*
+\textcolor{exclusionred}{$(50,28,18,12)$}&7&$-3/7$&$2/7$&$E_r$&$8$&\textcolor{exclusionred}{\textbf{28}}&27&27&27&27\\[1.2pt]
+\textcolor{exclusionred}{$(56,22,3,12)$}&7&$-5/11$&$3/11$&$E_s$&$-10$&\textcolor{exclusionred}{\textbf{28}}&27&27&27&27\\*
+\textcolor{exclusionred}{$(56,33,22,15)$}&7&$-5/11$&$3/11$&$E_r$&$9$&\textcolor{exclusionred}{\textbf{28}}&27&27&27&27\\[1.2pt]
+\textcolor{exclusionred}{$(63,22,1,11)$}&7&$-1/2$&$1/4$&$E_s$&$-11$&\textcolor{exclusionred}{\textbf{27}}&27&27&27&27\\*
+\textcolor{exclusionred}{$(63,40,28,20)$}&7&$-1/2$&$1/4$&$E_r$&$10$&\textcolor{exclusionred}{\textbf{27}}&27&27&27&27\\[1.2pt]
+\textcolor{exclusionred}{$(64,21,0,10)$}&7&$-11/21$&$5/21$&$E_s$&$-11$&\textcolor{exclusionred}{\textbf{23}}&17&16&16&16\\*
+\textcolor{exclusionred}{$(64,42,30,22)$}&7&$-11/21$&$5/21$&$E_r$&$10$&\textcolor{exclusionred}{\textbf{23}}&17&16&16&16\\[1.2pt]
+\textcolor{exclusionred}{$(64,30,18,10)$}&8&$-1/3$&$1/3$&$E_r$&$10$&\textcolor{exclusionred}{\textbf{29}}&28&28&28&28\\*
+\textcolor{exclusionred}{$(64,33,12,22)$}&8&$-1/3$&$1/3$&$E_s$&$-11$&\textcolor{exclusionred}{\textbf{29}}&28&28&28&28\\[1.2pt]
+\textcolor{exclusionred}{$(81,40,13,26)$}&8&$-7/20$&$13/40$&$E_s$&$-14$&\textcolor{exclusionred}{\textbf{30}}&27&27&27&27\\*
+\textcolor{exclusionred}{$(81,40,25,14)$}&8&$-7/20$&$13/40$&$E_r$&$13$&\textcolor{exclusionred}{\textbf{30}}&27&27&27&27\\[1.2pt]
+\textcolor{exclusionred}{$(100,33,18,7)$}&11&$-7/33$&$13/33$&$E_r$&$13$&\textcolor{exclusionred}{\textbf{79}}&59&59&59&55\\*
+\textcolor{exclusionred}{$(100,66,39,52)$}&11&$-7/33$&$13/33$&$E_s$&$-14$&\textcolor{exclusionred}{\textbf{79}}&59&59&59&55\\[1.2pt]
+\textcolor{exclusionred}{$(121,56,15,35)$}&8&$-3/8$&$5/16$&$E_s$&$-21$&\textcolor{exclusionred}{\textbf{30}}&27&27&27&27\\*
+\textcolor{exclusionred}{$(121,64,42,24)$}&8&$-3/8$&$5/16$&$E_r$&$20$&\textcolor{exclusionred}{\textbf{30}}&27&27&27&27\\[1.2pt]
+\textcolor{exclusionred}{$(125,48,28,12)$}&10&$-1/4$&$3/8$&$E_r$&$18$&\textcolor{exclusionred}{\textbf{52}}&45&45&45&45\\*
+\textcolor{exclusionred}{$(125,76,39,57)$}&10&$-1/4$&$3/8$&$E_s$&$-19$&\textcolor{exclusionred}{\textbf{52}}&45&45&45&45\\[1.2pt]
+\textcolor{exclusionred}{$(144,65,16,40)$}&8&$-5/13$&$4/13$&$E_s$&$-25$&\textcolor{exclusionred}{\textbf{30}}&27&27&27&27\\*
+\textcolor{exclusionred}{$(144,78,52,30)$}&8&$-5/13$&$4/13$&$E_r$&$24$&\textcolor{exclusionred}{\textbf{30}}&27&27&27&27\\[1.2pt]
+\textcolor{exclusionred}{$(154,51,8,21)$}&21&$-5/17$&$7/51$&$E_s$&$-15$&\textcolor{exclusionred}{\textbf{148}}&148&148&147&145\\*
+\textcolor{exclusionred}{$(154,102,71,60)$}&21&$-5/17$&$7/51$&$E_r$&$14$&\textcolor{exclusionred}{\textbf{148}}&148&148&147&145\\[1.2pt]
+\textcolor{exclusionred}{$(176,70,42,18)$}&10&$-9/35$&$13/35$&$E_r$&$26$&\textcolor{exclusionred}{\textbf{49}}&42&42&36&36\\*
+\textcolor{exclusionred}{$(176,105,52,78)$}&10&$-9/35$&$13/35$&$E_s$&$-27$&\textcolor{exclusionred}{\textbf{49}}&42&42&36&36\\[1.2pt]
+\textcolor{exclusionred}{$(184,48,2,16)$}&23&$-1/3$&$1/9$&$E_s$&$-16$&\textcolor{exclusionred}{\textbf{112}}&112&112&112&112\\*
+\textcolor{exclusionred}{$(184,135,102,90)$}&23&$-1/3$&$1/9$&$E_r$&$15$&\textcolor{exclusionred}{\textbf{112}}&112&112&112&112\\[1.2pt]
+\textcolor{exclusionred}{$(196,85,18,51)$}&8&$-2/5$&$3/10$&$E_s$&$-34$&\textcolor{exclusionred}{\textbf{30}}&27&27&27&27\\*
+\textcolor{exclusionred}{$(196,110,75,44)$}&8&$-2/5$&$3/10$&$E_r$&$33$&\textcolor{exclusionred}{\textbf{30}}&27&27&27&27\\[1.2pt]
+\textcolor{exclusionred}{$(216,70,40,14)$}&12&$-1/5$&$2/5$&$E_r$&$28$&\textcolor{exclusionred}{\textbf{88}}&66&66&66&66\\*
+\textcolor{exclusionred}{$(216,145,88,116)$}&12&$-1/5$&$2/5$&$E_s$&$-29$&\textcolor{exclusionred}{\textbf{88}}&66&66&66&66\\[1.2pt]
+\textcolor{exclusionred}{$(225,56,1,18)$}&24&$-19/56$&$3/28$&$E_s$&$-19$&\textcolor{exclusionred}{\textbf{108}}&108&105&102&101\\*
+\textcolor{exclusionred}{$(225,168,129,114)$}&24&$-19/56$&$3/28$&$E_r$&$18$&\textcolor{exclusionred}{\textbf{108}}&108&105&102&101\\[1.2pt]
+\textcolor{exclusionred}{$(225,96,19,57)$}&8&$-13/32$&$19/64$&$E_s$&$-39$&\textcolor{exclusionred}{\textbf{30}}&27&27&27&27\\*
+\textcolor{exclusionred}{$(225,128,88,52)$}&8&$-13/32$&$19/64$&$E_r$&$38$&\textcolor{exclusionred}{\textbf{30}}&27&27&27&27\\[1.2pt]
+\textcolor{exclusionred}{$(243,88,52,20)$}&11&$-5/22$&$17/44$&$E_r$&$34$&\textcolor{exclusionred}{\textbf{66}}&52&52&52&47\\*
+\textcolor{exclusionred}{$(243,154,85,119)$}&11&$-5/22$&$17/44$&$E_s$&$-35$&\textcolor{exclusionred}{\textbf{66}}&52&52&52&47\\[1.2pt]
+\textcolor{exclusionred}{$(253,90,17,40)$}&22&$-5/18$&$4/27$&$E_s$&$-25$&\textcolor{exclusionred}{\textbf{177}}&177&177&177&175\\*
+\textcolor{exclusionred}{$(253,162,111,90)$}&22&$-5/18$&$4/27$&$E_r$&$24$&\textcolor{exclusionred}{\textbf{177}}&177&177&177&175\\[1.2pt]
+\textcolor{exclusionred}{$(256,66,2,22)$}&24&$-1/3$&$1/9$&$E_s$&$-22$&\textcolor{exclusionred}{\textbf{112}}&112&112&112&112\\*
+\textcolor{exclusionred}{$(256,189,144,126)$}&24&$-1/3$&$1/9$&$E_r$&$21$&\textcolor{exclusionred}{\textbf{112}}&112&112&112&112\\[1.2pt]
+\textcolor{exclusionred}{$(276,110,28,54)$}&22&$-14/55$&$9/55$&$E_s$&$-28$&\textcolor{exclusionred}{\textbf{251}}&251&251&249&239\\*
+\textcolor{exclusionred}{$(276,165,108,84)$}&22&$-14/55$&$9/55$&$E_r$&$27$&\textcolor{exclusionred}{\textbf{251}}&251&251&249&239\\[1.2pt]
+\textcolor{exclusionred}{$(289,120,21,70)$}&8&$-5/12$&$7/24$&$E_s$&$-50$&\textcolor{exclusionred}{\textbf{30}}&27&27&27&27\\*
+\textcolor{exclusionred}{$(289,168,117,70)$}&8&$-5/12$&$7/24$&$E_r$&$49$&\textcolor{exclusionred}{\textbf{30}}&27&27&27&27\\[1.2pt]
+\textcolor{exclusionred}{$(300,92,10,36)$}&23&$-7/23$&$3/23$&$E_s$&$-28$&\textcolor{exclusionred}{\textbf{135}}&135&135&130&126\\*
+\textcolor{exclusionred}{$(300,207,150,126)$}&23&$-7/23$&$3/23$&$E_r$&$27$&\textcolor{exclusionred}{\textbf{135}}&135&135&130&126\\[1.2pt]
+\textcolor{exclusionred}{$(324,133,22,77)$}&8&$-8/19$&$11/38$&$E_s$&$-56$&\textcolor{exclusionred}{\textbf{30}}&27&27&27&27\\*
+\textcolor{exclusionred}{$(324,190,133,80)$}&8&$-8/19$&$11/38$&$E_r$&$55$&\textcolor{exclusionred}{\textbf{30}}&27&27&27&27\\[1.2pt]
+\textcolor{exclusionred}{$(325,108,63,22)$}&12&$-11/54$&$43/108$&$E_r$&$43$&\textcolor{exclusionred}{\textbf{89}}&63&63&63&56\\*
+\textcolor{exclusionred}{$(325,216,129,172)$}&12&$-11/54$&$43/108$&$E_s$&$-44$&\textcolor{exclusionred}{\textbf{89}}&63&63&63&56\\[1.2pt]
+\textcolor{exclusionred}{$(343,96,54,16)$}&14&$-1/6$&$5/12$&$E_r$&$40$&\textcolor{exclusionred}{\textbf{105}}&91&91&91&91\\*
+\textcolor{exclusionred}{$(343,246,165,205)$}&14&$-1/6$&$5/12$&$E_s$&$-41$&\textcolor{exclusionred}{\textbf{105}}&91&91&91&91\\[1.2pt]
+\textcolor{exclusionred}{$(351,140,73,44)$}&26&$-11/70$&$8/35$&$E_r$&$32$&377&365&357&352&\textcolor{exclusionred}{\textbf{348}}\\*
+\textcolor{exclusionred}{$(351,210,113,144)$}&26&$-11/70$&$8/35$&$E_s$&$-33$&377&365&357&352&\textcolor{exclusionred}{\textbf{348}}\\[1.2pt]
+\textcolor{exclusionred}{$(351,150,81,51)$}&25&$-17/100$&$11/50$&$E_r$&$33$&\textcolor{exclusionred}{\textbf{333}}&328&325&323&321\\*
+\textcolor{exclusionred}{$(351,200,100,132)$}&25&$-17/100$&$11/50$&$E_s$&$-34$&\textcolor{exclusionred}{\textbf{333}}&328&325&323&321\\[1.2pt]
+\textcolor{exclusionred}{$(352,130,78,30)$}&11&$-3/13$&$5/13$&$E_r$&$50$&\textcolor{exclusionred}{\textbf{64}}&51&51&51&45\\*
+\textcolor{exclusionred}{$(352,221,120,170)$}&11&$-3/13$&$5/13$&$E_s$&$-51$&\textcolor{exclusionred}{\textbf{64}}&51&51&51&45\\[1.2pt]
+\textcolor{exclusionred}{$(361,150,93,40)$}&10&$-4/15$&$11/30$&$E_r$&$55$&\textcolor{exclusionred}{\textbf{46}}&40&40&36&36\\*
+\textcolor{exclusionred}{$(361,210,99,154)$}&10&$-4/15$&$11/30$&$E_s$&$-56$&\textcolor{exclusionred}{\textbf{46}}&40&40&36&36\\[1.2pt]
+\textcolor{exclusionred}{$(361,168,95,63)$}&24&$-3/16$&$5/24$&$E_r$&$35$&\textcolor{exclusionred}{\textbf{293}}&292&292&291&291\\*
+\textcolor{exclusionred}{$(361,192,86,120)$}&24&$-3/16$&$5/24$&$E_s$&$-36$&\textcolor{exclusionred}{\textbf{293}}&292&292&291&291\\[1.2pt]
+\textcolor{exclusionred}{$(392,184,66,104)$}&23&$-5/23$&$13/69$&$E_s$&$-40$&\textcolor{exclusionred}{\textbf{276}}&275&275&275&275\\*
+\textcolor{exclusionred}{$(392,207,126,90)$}&23&$-5/23$&$13/69$&$E_r$&$39$&\textcolor{exclusionred}{\textbf{276}}&275&275&275&275\\[1.2pt]
+\textcolor{exclusionred}{$(400,102,2,34)$}&25&$-1/3$&$1/9$&$E_s$&$-34$&\textcolor{exclusionred}{\textbf{112}}&112&112&112&112\\*
+\textcolor{exclusionred}{$(400,297,228,198)$}&25&$-1/3$&$1/9$&$E_r$&$33$&\textcolor{exclusionred}{\textbf{112}}&112&112&112&112\\[1.2pt]
+\textcolor{exclusionred}{$(400,114,8,42)$}&24&$-6/19$&$7/57$&$E_s$&$-36$&\textcolor{exclusionred}{\textbf{124}}&124&124&115&112\\*
+\textcolor{exclusionred}{$(400,285,212,180)$}&24&$-6/19$&$7/57$&$E_r$&$35$&\textcolor{exclusionred}{\textbf{124}}&124&124&115&112\\[1.2pt]
+\textcolor{exclusionred}{$(400,161,24,92)$}&8&$-3/7$&$2/7$&$E_s$&$-69$&\textcolor{exclusionred}{\textbf{31}}&27&27&27&27\\*
+\textcolor{exclusionred}{$(400,238,168,102)$}&8&$-3/7$&$2/7$&$E_r$&$68$&\textcolor{exclusionred}{\textbf{31}}&27&27&27&27\\[1.2pt]
+\textcolor{exclusionred}{$(400,189,108,72)$}&24&$-4/21$&$13/63$&$E_r$&$39$&\textcolor{exclusionred}{\textbf{289}}&288&287&287&287\\*
+\textcolor{exclusionred}{$(400,210,92,130)$}&24&$-4/21$&$13/63$&$E_s$&$-40$&\textcolor{exclusionred}{\textbf{289}}&288&287&287&287\\[1.2pt]
+\textcolor{exclusionred}{$(405,84,3,21)$}&54&$-1/4$&$1/16$&$E_s$&$-21$&\textcolor{exclusionred}{\textbf{325}}&325&325&325&325\\*
+\textcolor{exclusionred}{$(405,320,256,240)$}&54&$-1/4$&$1/16$&$E_r$&$20$&\textcolor{exclusionred}{\textbf{325}}&325&325&325&325\\[1.2pt]
+\textcolor{exclusionred}{$(414,140,22,60)$}&23&$-2/7$&$1/7$&$E_s$&$-40$&\textcolor{exclusionred}{\textbf{162}}&162&162&162&162\\*
+\textcolor{exclusionred}{$(414,273,192,156)$}&23&$-2/7$&$1/7$&$E_r$&$39$&\textcolor{exclusionred}{\textbf{162}}&162&162&162&162\\[1.2pt]
+\textcolor{exclusionred}{$(441,120,15,39)$}&48&$-9/40$&$13/160$&$E_s$&$-27$&\textcolor{exclusionred}{\textbf{366}}&366&366&366&366\\*
+\textcolor{exclusionred}{$(441,320,238,216)$}&48&$-9/40$&$13/160$&$E_r$&$26$&\textcolor{exclusionred}{\textbf{366}}&366&366&366&366\\[1.2pt]
+\textcolor{exclusionred}{$(441,128,10,48)$}&24&$-5/16$&$1/8$&$E_s$&$-40$&\textcolor{exclusionred}{\textbf{127}}&127&127&118&114\\*
+\textcolor{exclusionred}{$(441,312,231,195)$}&24&$-5/16$&$1/8$&$E_r$&$39$&\textcolor{exclusionred}{\textbf{127}}&127&127&118&114\\[1.2pt]
+\textcolor{exclusionred}{$(441,176,25,100)$}&8&$-19/44$&$25/88$&$E_s$&$-76$&\textcolor{exclusionred}{\textbf{31}}&27&27&27&27\\*
+\textcolor{exclusionred}{$(441,264,187,114)$}&8&$-19/44$&$25/88$&$E_r$&$75$&\textcolor{exclusionred}{\textbf{31}}&27&27&27&27\\[1.2pt]
+\textcolor{exclusionred}{$(442,105,8,30)$}&51&$-5/21$&$1/14$&$E_s$&$-25$&\textcolor{exclusionred}{\textbf{338}}&338&338&331&329\\*
+\textcolor{exclusionred}{$(442,336,260,240)$}&51&$-5/21$&$1/14$&$E_r$&$24$&\textcolor{exclusionred}{\textbf{338}}&338&338&331&329\\[1.2pt]
+\textcolor{exclusionred}{$(456,91,2,22)$}&56&$-23/91$&$11/182$&$E_s$&$-23$&\textcolor{exclusionred}{\textbf{323}}&323&323&321&320\\*
+\textcolor{exclusionred}{$(456,364,294,276)$}&56&$-23/91$&$11/182$&$E_r$&$22$&\textcolor{exclusionred}{\textbf{323}}&323&323&321&320\\[1.2pt]
+\textcolor{exclusionred}{$(484,135,18,45)$}&48&$-2/9$&$1/12$&$E_s$&$-30$&\textcolor{exclusionred}{\textbf{375}}&375&375&374&374\\*
+\textcolor{exclusionred}{$(484,348,257,232)$}&48&$-2/9$&$1/12$&$E_r$&$29$&\textcolor{exclusionred}{\textbf{375}}&375&375&374&374\\[1.2pt]
+\textcolor{exclusionred}{$(495,208,130,56)$}&10&$-7/26$&$19/52$&$E_r$&$76$&\textcolor{exclusionred}{\textbf{45}}&39&39&36&36\\*
+\textcolor{exclusionred}{$(495,286,133,209)$}&10&$-7/26$&$19/52$&$E_s$&$-77$&\textcolor{exclusionred}{\textbf{45}}&39&39&36&36\\[1.2pt]
+\textcolor{exclusionred}{$(496,165,80,42)$}&30&$-7/55$&$41/165$&$E_r$&$41$&604&526&\textcolor{exclusionred}{\textbf{480}}&460&438\\*
+\textcolor{exclusionred}{$(496,330,206,246)$}&30&$-7/55$&$41/165$&$E_s$&$-42$&604&526&\textcolor{exclusionred}{\textbf{480}}&460&438\\[1.2pt]
+\textcolor{exclusionred}{$(507,184,36,84)$}&23&$-25/92$&$7/46$&$E_s$&$-50$&\textcolor{exclusionred}{\textbf{192}}&192&192&190&186\\*
+\textcolor{exclusionred}{$(507,322,221,175)$}&23&$-25/92$&$7/46$&$E_r$&$49$&\textcolor{exclusionred}{\textbf{192}}&192&192&190&186\\[1.2pt]
+\textcolor{exclusionred}{$(512,126,70,18)$}&16&$-1/7$&$3/7$&$E_r$&$54$&\textcolor{exclusionred}{\textbf{134}}&120&120&120&120\\*
+\textcolor{exclusionred}{$(512,385,276,330)$}&16&$-1/7$&$3/7$&$E_s$&$-55$&\textcolor{exclusionred}{\textbf{134}}&120&120&120&120\\[1.2pt]
+\textcolor{exclusionred}{$(512,189,96,54)$}&28&$-1/7$&$5/21$&$E_r$&$45$&\textcolor{exclusionred}{\textbf{463}}&429&408&398&387\\*
+\textcolor{exclusionred}{$(512,322,186,230)$}&28&$-1/7$&$5/21$&$E_s$&$-46$&\textcolor{exclusionred}{\textbf{463}}&429&408&398&387\\[1.2pt]
+\textcolor{exclusionred}{$(525,108,3,27)$}&56&$-1/4$&$1/16$&$E_s$&$-27$&\textcolor{exclusionred}{\textbf{325}}&325&325&325&325\\*
+\textcolor{exclusionred}{$(525,416,334,312)$}&56&$-1/4$&$1/16$&$E_r$&$26$&\textcolor{exclusionred}{\textbf{325}}&325&325&325&325\\[1.2pt]
+\textcolor{exclusionred}{$(529,208,27,117)$}&8&$-7/16$&$9/32$&$E_s$&$-91$&\textcolor{exclusionred}{\textbf{31}}&27&27&27&27\\*
+\textcolor{exclusionred}{$(529,320,228,140)$}&8&$-7/16$&$9/32$&$E_r$&$90$&\textcolor{exclusionred}{\textbf{31}}&27&27&27&27\\[1.2pt]
+\textcolor{exclusionred}{$(540,147,18,48)$}&49&$-11/49$&$4/49$&$E_s$&$-33$&\textcolor{exclusionred}{\textbf{368}}&368&368&367&367\\*
+\textcolor{exclusionred}{$(540,392,292,264)$}&49&$-11/49$&$4/49$&$E_r$&$32$&\textcolor{exclusionred}{\textbf{368}}&368&368&367&367\\[1.2pt]
+\textcolor{exclusionred}{$(540,154,88,26)$}&14&$-13/77$&$32/77$&$E_r$&$64$&\textcolor{exclusionred}{\textbf{106}}&88&88&88&88\\*
+\textcolor{exclusionred}{$(540,385,256,320)$}&14&$-13/77$&$32/77$&$E_s$&$-65$&\textcolor{exclusionred}{\textbf{106}}&88&88&88&88\\[1.2pt]
+\textcolor{exclusionred}{$(550,162,75,36)$}&33&$-1/9$&$7/27$&$E_r$&$42$&906&684&596&\textcolor{exclusionred}{\textbf{546}}&506\\*
+\textcolor{exclusionred}{$(550,387,260,301)$}&33&$-1/9$&$7/27$&$E_s$&$-43$&906&684&596&\textcolor{exclusionred}{\textbf{546}}&506\\[1.2pt]
+\textcolor{exclusionred}{$(552,209,46,99)$}&23&$-5/19$&$3/19$&$E_s$&$-55$&\textcolor{exclusionred}{\textbf{217}}&217&217&215&209\\*
+\textcolor{exclusionred}{$(552,342,231,180)$}&23&$-5/19$&$3/19$&$E_r$&$54$&\textcolor{exclusionred}{\textbf{217}}&217&217&215&209\\[1.2pt]
+\textcolor{exclusionred}{$(552,232,66,120)$}&23&$-7/29$&$5/29$&$E_s$&$-56$&\textcolor{exclusionred}{\textbf{277}}&275&275&275&275\\*
+\textcolor{exclusionred}{$(552,319,206,154)$}&23&$-7/29$&$5/29$&$E_r$&$55$&\textcolor{exclusionred}{\textbf{277}}&275&275&275&275\\[1.2pt]
+\textcolor{exclusionred}{$(575,232,60,116)$}&23&$-1/4$&$1/6$&$E_s$&$-58$&\textcolor{exclusionred}{\textbf{275}}&275&275&275&275\\*
+\textcolor{exclusionred}{$(575,342,225,171)$}&23&$-1/4$&$1/6$&$E_r$&$57$&\textcolor{exclusionred}{\textbf{275}}&275&275&275&275\\[1.2pt]
+\textcolor{exclusionred}{$(576,225,28,126)$}&8&$-11/25$&$7/25$&$E_s$&$-99$&\textcolor{exclusionred}{\textbf{31}}&27&27&27&27\\*
+\textcolor{exclusionred}{$(576,350,250,154)$}&8&$-11/25$&$7/25$&$E_r$&$98$&\textcolor{exclusionred}{\textbf{31}}&27&27&27&27\\[1.2pt]
+\textcolor{exclusionred}{$(576,230,58,114)$}&23&$-29/115$&$19/115$&$E_s$&$-58$&\textcolor{exclusionred}{\textbf{263}}&263&263&255&242\\*
+\textcolor{exclusionred}{$(576,345,228,174)$}&23&$-29/115$&$19/115$&$E_r$&$57$&\textcolor{exclusionred}{\textbf{263}}&263&263&255&242\\[1.2pt]
+\textcolor{exclusionred}{$(576,285,168,114)$}&24&$-1/5$&$1/5$&$E_r$&$57$&\textcolor{exclusionred}{\textbf{278}}&276&276&276&276\\*
+\textcolor{exclusionred}{$(576,290,118,174)$}&24&$-1/5$&$1/5$&$E_s$&$-58$&\textcolor{exclusionred}{\textbf{278}}&276&276&276&276\\[1.2pt]
+\textcolor{exclusionred}{$(609,228,117,66)$}&28&$-11/76$&$9/38$&$E_r$&$54$&\textcolor{exclusionred}{\textbf{450}}&419&401&391&382\\*
+\textcolor{exclusionred}{$(609,380,217,270)$}&28&$-11/76$&$9/38$&$E_s$&$-55$&\textcolor{exclusionred}{\textbf{450}}&419&401&391&382\\[1.2pt]
+\textcolor{exclusionred}{$(612,156,15,48)$}&51&$-3/13$&$1/13$&$E_s$&$-36$&\textcolor{exclusionred}{\textbf{352}}&352&352&352&352\\*
+\textcolor{exclusionred}{$(612,455,346,315)$}&51&$-3/13$&$1/13$&$E_r$&$35$&\textcolor{exclusionred}{\textbf{352}}&352&352&352&352\\[1.2pt]
+\textcolor{exclusionred}{$(616,135,6,36)$}&55&$-11/45$&$1/15$&$E_s$&$-33$&\textcolor{exclusionred}{\textbf{329}}&329&329&327&326\\*
+\textcolor{exclusionred}{$(616,480,380,352)$}&55&$-11/45$&$1/15$&$E_r$&$32$&\textcolor{exclusionred}{\textbf{329}}&329&329&327&326\\[1.2pt]
+\textcolor{exclusionred}{$(621,210,45,84)$}&46&$-1/5$&$1/10$&$E_s$&$-42$&\textcolor{exclusionred}{\textbf{486}}&486&486&486&486\\*
+\textcolor{exclusionred}{$(621,410,283,246)$}&46&$-1/5$&$1/10$&$E_r$&$41$&\textcolor{exclusionred}{\textbf{486}}&486&486&486&486\\[1.2pt]
+\textcolor{exclusionred}{$(625,192,20,76)$}&24&$-29/96$&$19/144$&$E_s$&$-58$&\textcolor{exclusionred}{\textbf{138}}&138&138&135&132\\*
+\textcolor{exclusionred}{$(625,432,315,261)$}&24&$-29/96$&$19/144$&$E_r$&$57$&\textcolor{exclusionred}{\textbf{138}}&138&138&135&132\\[1.2pt]
+\textcolor{exclusionred}{$(625,312,125,186)$}&24&$-21/104$&$31/156$&$E_s$&$-63$&\textcolor{exclusionred}{\textbf{278}}&275&275&275&275\\*
+\textcolor{exclusionred}{$(625,312,185,126)$}&24&$-21/104$&$31/156$&$E_r$&$62$&\textcolor{exclusionred}{\textbf{278}}&275&275&275&275\\[1.2pt]
+\textcolor{exclusionred}{$(637,270,147,90)$}&26&$-1/6$&$2/9$&$E_r$&$60$&\textcolor{exclusionred}{\textbf{345}}&337&333&330&327\\*
+\textcolor{exclusionred}{$(637,366,185,244)$}&26&$-1/6$&$2/9$&$E_s$&$-61$&\textcolor{exclusionred}{\textbf{345}}&337&333&330&327\\[1.2pt]
+\textcolor{exclusionred}{$(650,177,8,63)$}&25&$-19/59$&$7/59$&$E_s$&$-57$&\textcolor{exclusionred}{\textbf{119}}&119&119&112&112\\*
+\textcolor{exclusionred}{$(650,472,357,304)$}&25&$-19/59$&$7/59$&$E_r$&$56$&\textcolor{exclusionred}{\textbf{119}}&119&119&112&112\\[1.2pt]
+\textcolor{exclusionred}{$(650,297,168,108)$}&25&$-2/11$&$7/33$&$E_r$&$63$&\textcolor{exclusionred}{\textbf{306}}&302&301&300&299\\*
+\textcolor{exclusionred}{$(650,352,162,224)$}&25&$-2/11$&$7/33$&$E_s$&$-64$&\textcolor{exclusionred}{\textbf{306}}&302&301&300&299\\[1.2pt]
+\textcolor{exclusionred}{$(676,180,102,28)$}&15&$-7/45$&$19/45$&$E_r$&$76$&\textcolor{exclusionred}{\textbf{118}}&102&102&102&102\\*
+\textcolor{exclusionred}{$(676,495,342,418)$}&15&$-7/45$&$19/45$&$E_s$&$-77$&\textcolor{exclusionred}{\textbf{118}}&102&102&102&102\\[1.2pt]
+\textcolor{exclusionred}{$(676,210,23,84)$}&24&$-3/10$&$2/15$&$E_s$&$-63$&\textcolor{exclusionred}{\textbf{140}}&140&140&138&136\\*
+\textcolor{exclusionred}{$(676,465,338,279)$}&24&$-3/10$&$2/15$&$E_r$&$62$&\textcolor{exclusionred}{\textbf{140}}&140&140&138&136\\[1.2pt]
+\textcolor{exclusionred}{$(676,261,30,145)$}&8&$-4/9$&$5/18$&$E_s$&$-116$&\textcolor{exclusionred}{\textbf{31}}&27&27&27&27\\*
+\textcolor{exclusionred}{$(676,414,297,184)$}&8&$-4/9$&$5/18$&$E_r$&$115$&\textcolor{exclusionred}{\textbf{31}}&27&27&27&27\\[1.2pt]
+\textcolor{exclusionred}{$(676,270,143,84)$}&27&$-7/45$&$31/135$&$E_r$&$62$&\textcolor{exclusionred}{\textbf{389}}&373&363&358&353\\*
+\textcolor{exclusionred}{$(676,405,218,279)$}&27&$-7/45$&$31/135$&$E_s$&$-63$&\textcolor{exclusionred}{\textbf{389}}&373&363&358&353\\[1.2pt]
+\textcolor{exclusionred}{$(689,172,15,52)$}&52&$-10/43$&$13/172$&$E_s$&$-40$&\textcolor{exclusionred}{\textbf{348}}&348&348&345&344\\*
+\textcolor{exclusionred}{$(689,516,395,360)$}&52&$-10/43$&$13/172$&$E_r$&$39$&\textcolor{exclusionred}{\textbf{348}}&348&348&345&344\\[1.2pt]
+\textcolor{exclusionred}{$(703,182,81,35)$}&37&$-5/52$&$7/26$&$E_r$&$49$&1147&950&770&\textcolor{exclusionred}{\textbf{662}}&592\\*
+\textcolor{exclusionred}{$(703,520,372,420)$}&37&$-5/52$&$7/26$&$E_s$&$-50$&1147&950&770&\textcolor{exclusionred}{\textbf{662}}&592\\[1.2pt]
+\textcolor{exclusionred}{$(725,148,3,37)$}&58&$-1/4$&$1/16$&$E_s$&$-37$&\textcolor{exclusionred}{\textbf{325}}&325&325&325&325\\*
+\textcolor{exclusionred}{$(725,576,464,432)$}&58&$-1/4$&$1/16$&$E_r$&$36$&\textcolor{exclusionred}{\textbf{325}}&325&325&325&325\\[1.2pt]
+\textcolor{exclusionred}{$(726,195,88,39)$}&36&$-1/10$&$4/15$&$E_r$&$52$&1105&874&\textcolor{exclusionred}{\textbf{722}}&632&570\\*
+\textcolor{exclusionred}{$(726,530,373,424)$}&36&$-1/10$&$4/15$&$E_s$&$-53$&1105&874&\textcolor{exclusionred}{\textbf{722}}&632&570\\[1.2pt]
+\textcolor{exclusionred}{$(726,200,10,72)$}&25&$-8/25$&$3/25$&$E_s$&$-64$&\textcolor{exclusionred}{\textbf{121}}&121&121&113&112\\*
+\textcolor{exclusionred}{$(726,525,396,336)$}&25&$-8/25$&$3/25$&$E_r$&$63$&\textcolor{exclusionred}{\textbf{121}}&121&121&113&112\\[1.2pt]
+\textcolor{exclusionred}{$(726,261,132,72)$}&29&$-4/29$&$7/29$&$E_r$&$63$&\textcolor{exclusionred}{\textbf{503}}&456&431&417&403\\*
+\textcolor{exclusionred}{$(726,464,274,336)$}&29&$-4/29$&$7/29$&$E_s$&$-64$&\textcolor{exclusionred}{\textbf{503}}&456&431&417&403\\[1.2pt]
+\textcolor{exclusionred}{$(729,160,88,20)$}&18&$-1/8$&$7/16$&$E_r$&$70$&\textcolor{exclusionred}{\textbf{173}}&157&153&153&153\\*
+\textcolor{exclusionred}{$(729,568,427,497)$}&18&$-1/8$&$7/16$&$E_s$&$-71$&\textcolor{exclusionred}{\textbf{173}}&157&153&153&153\\[1.2pt]
+\textcolor{exclusionred}{$(729,182,1,60)$}&26&$-61/182$&$10/91$&$E_s$&$-61$&\textcolor{exclusionred}{\textbf{110}}&110&107&104&102\\*
+\textcolor{exclusionred}{$(729,546,423,366)$}&26&$-61/182$&$10/91$&$E_r$&$60$&\textcolor{exclusionred}{\textbf{110}}&110&107&104&102\\[1.2pt]
+\textcolor{exclusionred}{$(729,280,31,155)$}&8&$-25/56$&$31/112$&$E_s$&$-125$&\textcolor{exclusionred}{\textbf{31}}&27&27&27&27\\*
+\textcolor{exclusionred}{$(729,448,322,200)$}&8&$-25/56$&$31/112$&$E_r$&$124$&\textcolor{exclusionred}{\textbf{31}}&27&27&27&27\\[1.2pt]
+\textcolor{exclusionred}{$(729,312,171,105)$}&26&$-35/208$&$23/104$&$E_r$&$69$&\textcolor{exclusionred}{\textbf{341}}&333&329&326&324\\*
+\textcolor{exclusionred}{$(729,416,208,276)$}&26&$-35/208$&$23/104$&$E_s$&$-70$&\textcolor{exclusionred}{\textbf{341}}&333&329&326&324\\[1.2pt]
+\textcolor{exclusionred}{$(768,195,18,60)$}&52&$-3/13$&$1/13$&$E_s$&$-45$&\textcolor{exclusionred}{\textbf{352}}&352&352&352&352\\*
+\textcolor{exclusionred}{$(768,572,436,396)$}&52&$-3/13$&$1/13$&$E_r$&$44$&\textcolor{exclusionred}{\textbf{352}}&352&352&352&352\\[1.2pt]
+\textcolor{exclusionred}{$(784,243,42,90)$}&48&$-17/81$&$5/54$&$E_s$&$-51$&\textcolor{exclusionred}{\textbf{425}}&425&425&425&425\\*
+\textcolor{exclusionred}{$(784,540,386,340)$}&48&$-17/81$&$5/54$&$E_r$&$50$&\textcolor{exclusionred}{\textbf{425}}&425&425&425&425\\[1.2pt]
+\textcolor{exclusionred}{$(832,210,2,70)$}&26&$-1/3$&$1/9$&$E_s$&$-70$&\textcolor{exclusionred}{\textbf{112}}&112&112&112&112\\*
+\textcolor{exclusionred}{$(832,621,480,414)$}&26&$-1/3$&$1/9$&$E_r$&$69$&\textcolor{exclusionred}{\textbf{112}}&112&112&112&112\\[1.2pt]
+\textcolor{exclusionred}{$(833,208,117,30)$}&16&$-15/104$&$89/208$&$E_r$&$89$&\textcolor{exclusionred}{\textbf{134}}&117&117&117&117\\*
+\textcolor{exclusionred}{$(833,624,445,534)$}&16&$-15/104$&$89/208$&$E_s$&$-90$&\textcolor{exclusionred}{\textbf{134}}&117&117&117&117\\[1.2pt]
+\textcolor{exclusionred}{$(837,276,135,69)$}&31&$-1/8$&$1/4$&$E_r$&$69$&\textcolor{exclusionred}{\textbf{651}}&549&503&474&449\\*
+\textcolor{exclusionred}{$(837,560,352,420)$}&31&$-1/8$&$1/4$&$E_s$&$-70$&\textcolor{exclusionred}{\textbf{651}}&549&503&474&449\\[1.2pt]
+\textcolor{exclusionred}{$(841,200,87,35)$}&40&$-7/80$&$11/40$&$E_r$&$55$&1304&1206&916&\textcolor{exclusionred}{\textbf{761}}&668\\*
+\textcolor{exclusionred}{$(841,640,474,528)$}&40&$-7/80$&$11/40$&$E_s$&$-56$&1304&1206&916&\textcolor{exclusionred}{\textbf{761}}&668\\[1.2pt]
+\textcolor{exclusionred}{$(841,264,47,99)$}&48&$-5/24$&$3/32$&$E_s$&$-55$&\textcolor{exclusionred}{\textbf{433}}&433&433&433&433\\*
+\textcolor{exclusionred}{$(841,576,410,360)$}&48&$-5/24$&$3/32$&$E_r$&$54$&\textcolor{exclusionred}{\textbf{433}}&433&433&433&433\\[1.2pt]
+\textcolor{exclusionred}{$(841,288,172,60)$}&12&$-5/24$&$19/48$&$E_r$&$114$&\textcolor{exclusionred}{\textbf{86}}&61&61&61&55\\*
+\textcolor{exclusionred}{$(841,552,323,437)$}&12&$-5/24$&$19/48$&$E_s$&$-115$&\textcolor{exclusionred}{\textbf{86}}&61&61&61&55\\[1.2pt]
+\textcolor{exclusionred}{$(841,320,33,176)$}&8&$-9/20$&$11/40$&$E_s$&$-144$&\textcolor{exclusionred}{\textbf{31}}&27&27&27&27\\*
+\textcolor{exclusionred}{$(841,520,375,234)$}&8&$-9/20$&$11/40$&$E_r$&$143$&\textcolor{exclusionred}{\textbf{31}}&27&27&27&27\\[1.2pt]
+\textcolor{exclusionred}{$(841,408,155,238)$}&24&$-5/24$&$7/36$&$E_s$&$-85$&\textcolor{exclusionred}{\textbf{278}}&275&275&275&275\\*
+\textcolor{exclusionred}{$(841,432,261,180)$}&24&$-5/24$&$7/36$&$E_r$&$84$&\textcolor{exclusionred}{\textbf{278}}&275&275&275&275\\[1.2pt]
+\textcolor{exclusionred}{$(846,285,60,114)$}&47&$-1/5$&$1/10$&$E_s$&$-57$&\textcolor{exclusionred}{\textbf{486}}&486&486&486&486\\*
+\textcolor{exclusionred}{$(846,560,388,336)$}&47&$-1/5$&$1/10$&$E_r$&$56$&\textcolor{exclusionred}{\textbf{486}}&486&486&486&486\\[1.2pt]
+\textcolor{exclusionred}{$(870,316,161,88)$}&29&$-11/79$&$19/79$&$E_r$&$76$&\textcolor{exclusionred}{\textbf{492}}&448&425&412&399\\*
+\textcolor{exclusionred}{$(870,553,324,399)$}&29&$-11/79$&$19/79$&$E_s$&$-77$&\textcolor{exclusionred}{\textbf{492}}&448&425&412&399\\[1.2pt]
+\textcolor{exclusionred}{$(885,180,3,45)$}&59&$-1/4$&$1/16$&$E_s$&$-45$&\textcolor{exclusionred}{\textbf{327}}&327&326&326&326\\*
+\textcolor{exclusionred}{$(885,704,568,528)$}&59&$-1/4$&$1/16$&$E_r$&$44$&\textcolor{exclusionred}{\textbf{327}}&327&326&326&326\\[1.2pt]
+\textcolor{exclusionred}{$(893,192,16,48)$}&94&$-3/16$&$1/20$&$E_s$&$-36$&\textcolor{exclusionred}{\textbf{754}}&754&754&754&754\\*
+\textcolor{exclusionred}{$(893,700,555,525)$}&94&$-3/16$&$1/20$&$E_r$&$35$&\textcolor{exclusionred}{\textbf{754}}&754&754&754&754\\[1.2pt]
+\textcolor{exclusionred}{$(900,290,37,120)$}&24&$-17/58$&$4/29$&$E_s$&$-85$&\textcolor{exclusionred}{\textbf{150}}&150&150&149&147\\*
+\textcolor{exclusionred}{$(900,609,438,357)$}&24&$-17/58$&$4/29$&$E_r$&$84$&\textcolor{exclusionred}{\textbf{150}}&150&150&149&147\\[1.2pt]
+\textcolor{exclusionred}{$(900,341,34,187)$}&8&$-14/31$&$17/62$&$E_s$&$-154$&\textcolor{exclusionred}{\textbf{31}}&27&27&27&27\\*
+\textcolor{exclusionred}{$(900,558,403,252)$}&8&$-14/31$&$17/62$&$E_r$&$153$&\textcolor{exclusionred}{\textbf{31}}&27&27&27&27\\[1.2pt]
+\textcolor{exclusionred}{$(900,434,163,252)$}&24&$-13/62$&$6/31$&$E_s$&$-91$&\textcolor{exclusionred}{\textbf{278}}&275&275&275&275\\*
+\textcolor{exclusionred}{$(900,465,282,195)$}&24&$-13/62$&$6/31$&$E_r$&$90$&\textcolor{exclusionred}{\textbf{278}}&275&275&275&275\\[1.2pt]
+\textcolor{exclusionred}{$(925,154,3,30)$}&110&$-31/154$&$3/77$&$E_s$&$-31$&\textcolor{exclusionred}{\textbf{766}}&766&763&763&759\\*
+\textcolor{exclusionred}{$(925,770,645,620)$}&110&$-31/154$&$3/77$&$E_r$&$30$&\textcolor{exclusionred}{\textbf{766}}&766&763&763&759\\[1.2pt]
+\textcolor{exclusionred}{$(925,252,115,51)$}&36&$-17/168$&$67/252$&$E_r$&$67$&1107&\textcolor{exclusionred}{\textbf{864}}&717&628&568\\*
+\textcolor{exclusionred}{$(925,672,470,536)$}&36&$-17/168$&$67/252$&$E_s$&$-68$&1107&\textcolor{exclusionred}{\textbf{864}}&717&628&568\\[1.2pt]
+\textcolor{exclusionred}{$(936,220,24,60)$}&90&$-2/11$&$3/55$&$E_s$&$-40$&\textcolor{exclusionred}{\textbf{772}}&772&772&772&772\\*
+\textcolor{exclusionred}{$(936,715,554,520)$}&90&$-2/11$&$3/55$&$E_r$&$39$&\textcolor{exclusionred}{\textbf{772}}&772&772&772&772\\[1.2pt]
+\textcolor{exclusionred}{$(936,231,102,42)$}&39&$-1/11$&$3/11$&$E_r$&$63$&1248&1109&\textcolor{exclusionred}{\textbf{863}}&726&641\\*
+\textcolor{exclusionred}{$(936,704,514,576)$}&39&$-1/11$&$3/11$&$E_s$&$-64$&1248&1109&\textcolor{exclusionred}{\textbf{863}}&726&641\\[1.2pt]
+\textcolor{exclusionred}{$(936,255,30,84)$}&51&$-19/85$&$7/85$&$E_s$&$-57$&\textcolor{exclusionred}{\textbf{371}}&371&371&370&370\\*
+\textcolor{exclusionred}{$(936,680,508,456)$}&51&$-19/85$&$7/85$&$E_r$&$56$&\textcolor{exclusionred}{\textbf{371}}&371&371&370&370\\[1.2pt]
+\textcolor{exclusionred}{$(945,256,40,80)$}&84&$-11/64$&$1/16$&$E_s$&$-44$&\textcolor{exclusionred}{\textbf{832}}&832&832&832&832\\*
+\textcolor{exclusionred}{$(945,688,511,473)$}&84&$-11/64$&$1/16$&$E_r$&$43$&\textcolor{exclusionred}{\textbf{832}}&832&832&832&832\\[1.2pt]
+\textcolor{exclusionred}{$(961,312,41,130)$}&24&$-7/24$&$5/36$&$E_s$&$-91$&\textcolor{exclusionred}{\textbf{152}}&152&152&151&148\\*
+\textcolor{exclusionred}{$(961,648,465,378)$}&24&$-7/24$&$5/36$&$E_r$&$90$&\textcolor{exclusionred}{\textbf{152}}&152&152&151&148\\[1.2pt]
+\textcolor{exclusionred}{$(976,195,2,48)$}&60&$-49/195$&$4/65$&$E_s$&$-49$&\textcolor{exclusionred}{\textbf{328}}&328&327&327&327\\*
+\textcolor{exclusionred}{$(976,780,632,588)$}&60&$-49/195$&$4/65$&$E_r$&$48$&\textcolor{exclusionred}{\textbf{328}}&328&327&327&327\\[1.2pt]
+\textcolor{exclusionred}{$(980,297,48,108)$}&49&$-7/33$&$1/11$&$E_s$&$-63$&\textcolor{exclusionred}{\textbf{414}}&414&414&414&414\\*
+\textcolor{exclusionred}{$(980,682,492,434)$}&49&$-7/33$&$1/11$&$E_r$&$62$&\textcolor{exclusionred}{\textbf{414}}&414&414&414&414\\[1.2pt]
+\textcolor{exclusionred}{$(980,418,264,114)$}&10&$-3/11$&$4/11$&$E_r$&$152$&\textcolor{exclusionred}{\textbf{44}}&38&38&36&36\\*
+\textcolor{exclusionred}{$(980,561,256,408)$}&10&$-3/11$&$4/11$&$E_s$&$-153$&\textcolor{exclusionred}{\textbf{44}}&38&38&36&36\\[1.2pt]
+\textcolor{exclusionred}{$(1000,198,108,22)$}&20&$-1/9$&$4/9$&$E_r$&$88$&\textcolor{exclusionred}{\textbf{225}}&207&190&190&190\\*
+\textcolor{exclusionred}{$(1000,801,624,712)$}&20&$-1/9$&$4/9$&$E_s$&$-89$&\textcolor{exclusionred}{\textbf{225}}&207&190&190&190\\[1.2pt]
+\textcolor{exclusionred}{$(1000,243,18,72)$}&54&$-19/81$&$2/27$&$E_s$&$-57$&\textcolor{exclusionred}{\textbf{344}}&344&344&339&338\\*
+\textcolor{exclusionred}{$(1000,756,584,532)$}&54&$-19/81$&$2/27$&$E_r$&$56$&\textcolor{exclusionred}{\textbf{344}}&344&344&339&338\\[1.2pt]
+\textcolor{exclusionred}{$(1024,341,168,86)$}&31&$-43/341$&$85/341$&$E_r$&$85$&\textcolor{exclusionred}{\textbf{636}}&539&497&470&445\\*
+\textcolor{exclusionred}{$(1024,682,426,510)$}&31&$-43/341$&$85/341$&$E_s$&$-86$&\textcolor{exclusionred}{\textbf{636}}&539&497&470&445\\[1.2pt]
+\textcolor{exclusionred}{$(1024,385,36,210)$}&8&$-5/11$&$3/11$&$E_s$&$-175$&\textcolor{exclusionred}{\textbf{31}}&27&27&27&27\\*
+\textcolor{exclusionred}{$(1024,638,462,290)$}&8&$-5/11$&$3/11$&$E_r$&$174$&\textcolor{exclusionred}{\textbf{31}}&27&27&27&27\\[1.2pt]
+\textcolor{exclusionred}{$(1056,180,4,36)$}&110&$-1/5$&$1/25$&$E_s$&$-36$&\textcolor{exclusionred}{\textbf{766}}&766&764&764&764\\*
+\textcolor{exclusionred}{$(1056,875,730,700)$}&110&$-1/5$&$1/25$&$E_r$&$35$&\textcolor{exclusionred}{\textbf{766}}&766&764&764&764\\[1.2pt]
+\textcolor{exclusionred}{$(1081,440,135,209)$}&46&$-7/40$&$19/160$&$E_s$&$-77$&\textcolor{exclusionred}{\textbf{835}}&835&835&835&835\\*
+\textcolor{exclusionred}{$(1081,640,408,336)$}&46&$-7/40$&$19/160$&$E_r$&$76$&\textcolor{exclusionred}{\textbf{835}}&835&835&835&835\\[1.2pt]
+\textcolor{exclusionred}{$(1089,408,37,222)$}&8&$-31/68$&$37/136$&$E_s$&$-186$&\textcolor{exclusionred}{\textbf{31}}&27&27&27&27\\*
+\textcolor{exclusionred}{$(1089,680,493,310)$}&8&$-31/68$&$37/136$&$E_r$&$185$&\textcolor{exclusionred}{\textbf{31}}&27&27&27&27\\[1.2pt]
+\textcolor{exclusionred}{$(1125,228,3,57)$}&60&$-1/4$&$1/16$&$E_s$&$-57$&\textcolor{exclusionred}{\textbf{328}}&328&327&327&327\\*
+\textcolor{exclusionred}{$(1125,896,724,672)$}&60&$-1/4$&$1/16$&$E_r$&$56$&\textcolor{exclusionred}{\textbf{328}}&328&327&327&327\\[1.2pt]
+\textcolor{exclusionred}{$(1128,483,162,240)$}&46&$-27/161$&$20/161$&$E_s$&$-81$&\textcolor{exclusionred}{\textbf{1079}}&1079&1079&1079&1079\\*
+\textcolor{exclusionred}{$(1128,644,400,324)$}&46&$-27/161$&$20/161$&$E_r$&$80$&\textcolor{exclusionred}{\textbf{1079}}&1079&1079&1079&1079\\[1.2pt]
+\textcolor{exclusionred}{$(1156,275,18,80)$}&55&$-13/55$&$4/55$&$E_s$&$-65$&\textcolor{exclusionred}{\textbf{340}}&340&340&335&334\\*
+\textcolor{exclusionred}{$(1156,880,684,624)$}&55&$-13/55$&$4/55$&$E_r$&$64$&\textcolor{exclusionred}{\textbf{340}}&340&340&335&334\\[1.2pt]
+\textcolor{exclusionred}{$(1156,405,204,108)$}&30&$-2/15$&$11/45$&$E_r$&$99$&\textcolor{exclusionred}{\textbf{548}}&485&455&436&418\\*
+\textcolor{exclusionred}{$(1156,750,452,550)$}&30&$-2/15$&$11/45$&$E_s$&$-100$&\textcolor{exclusionred}{\textbf{548}}&485&455&436&418\\[1.2pt]
+\textcolor{exclusionred}{$(1156,440,270,104)$}&11&$-13/55$&$21/55$&$E_r$&$168$&\textcolor{exclusionred}{\textbf{61}}&49&49&49&45\\*
+\textcolor{exclusionred}{$(1156,715,378,546)$}&11&$-13/55$&$21/55$&$E_s$&$-169$&\textcolor{exclusionred}{\textbf{61}}&49&49&49&45\\[1.2pt]
+\textcolor{exclusionred}{$(1156,546,197,312)$}&24&$-3/14$&$4/21$&$E_s$&$-117$&\textcolor{exclusionred}{\textbf{278}}&275&275&275&275\\*
+\textcolor{exclusionred}{$(1156,609,374,261)$}&24&$-3/14$&$4/21$&$E_r$&$116$&\textcolor{exclusionred}{\textbf{278}}&275&275&275&275\\[1.2pt]
+\textcolor{exclusionred}{$(1162,336,60,112)$}&83&$-1/6$&$1/15$&$E_s$&$-56$&\textcolor{exclusionred}{\textbf{882}}&882&882&882&882\\*
+\textcolor{exclusionred}{$(1162,825,600,550)$}&83&$-1/6$&$1/15$&$E_r$&$55$&\textcolor{exclusionred}{\textbf{882}}&882&882&882&882\\[1.2pt]
+\textcolor{exclusionred}{$(1176,235,98,34)$}&47&$-17/235$&$67/235$&$E_r$&$67$&1819&1759&1317&\textcolor{exclusionred}{\textbf{1118}}&945\\*
+\textcolor{exclusionred}{$(1176,940,738,804)$}&47&$-17/235$&$67/235$&$E_s$&$-68$&1819&1759&1317&\textcolor{exclusionred}{\textbf{1118}}&945\\[1.2pt]
+\textcolor{exclusionred}{$(1176,423,102,180)$}&47&$-9/47$&$5/47$&$E_s$&$-81$&\textcolor{exclusionred}{\textbf{561}}&561&561&561&561\\*
+\textcolor{exclusionred}{$(1176,752,508,432)$}&47&$-9/47$&$5/47$&$E_r$&$80$&\textcolor{exclusionred}{\textbf{561}}&561&561&561&561\\[1.2pt]
+\textcolor{exclusionred}{$(1183,270,117,45)$}&42&$-1/12$&$5/18$&$E_r$&$75$&1429&1401&\textcolor{exclusionred}{\textbf{1016}}&842&730\\*
+\textcolor{exclusionred}{$(1183,912,686,760)$}&42&$-1/12$&$5/18$&$E_s$&$-76$&1429&1401&\textcolor{exclusionred}{\textbf{1016}}&842&730\\[1.2pt]
+\textcolor{exclusionred}{$(1197,276,15,78)$}&56&$-11/46$&$13/184$&$E_s$&$-66$&\textcolor{exclusionred}{\textbf{336}}&336&336&331&329\\*
+\textcolor{exclusionred}{$(1197,920,721,660)$}&56&$-11/46$&$13/184$&$E_r$&$65$&\textcolor{exclusionred}{\textbf{336}}&336&336&331&329\\[1.2pt]
+\textcolor{exclusionred}{$(1210,279,28,75)$}&93&$-17/93$&$5/93$&$E_s$&$-51$&\textcolor{exclusionred}{\textbf{768}}&768&768&768&768\\*
+\textcolor{exclusionred}{$(1210,930,725,680)$}&93&$-17/93$&$5/93$&$E_r$&$50$&\textcolor{exclusionred}{\textbf{768}}&768&768&768&768\\[1.2pt]
+\textcolor{exclusionred}{$(1216,270,24,70)$}&95&$-5/27$&$7/135$&$E_s$&$-50$&\textcolor{exclusionred}{\textbf{760}}&760&760&760&760\\*
+\textcolor{exclusionred}{$(1216,945,744,700)$}&95&$-5/27$&$7/135$&$E_r$&$49$&\textcolor{exclusionred}{\textbf{760}}&760&760&760&760\\[1.2pt]
+\textcolor{exclusionred}{$(1216,270,150,34)$}&18&$-17/135$&$59/135$&$E_r$&$118$&\textcolor{exclusionred}{\textbf{173}}&156&150&150&150\\*
+\textcolor{exclusionred}{$(1216,945,708,826)$}&18&$-17/135$&$59/135$&$E_s$&$-119$&\textcolor{exclusionred}{\textbf{173}}&156&150&150&150\\[1.2pt]
+\textcolor{exclusionred}{$(1225,352,24,132)$}&25&$-5/16$&$1/8$&$E_s$&$-110$&\textcolor{exclusionred}{\textbf{127}}&127&127&118&114\\*
+\textcolor{exclusionred}{$(1225,872,651,545)$}&25&$-5/16$&$1/8$&$E_r$&$109$&\textcolor{exclusionred}{\textbf{127}}&127&127&118&114\\[1.2pt]
+\textcolor{exclusionred}{$(1225,408,59,174)$}&24&$-39/136$&$29/204$&$E_s$&$-117$&\textcolor{exclusionred}{\textbf{160}}&160&160&160&155\\*
+\textcolor{exclusionred}{$(1225,816,581,468)$}&24&$-39/136$&$29/204$&$E_r$&$116$&\textcolor{exclusionred}{\textbf{160}}&160&160&160&155\\[1.2pt]
+\textcolor{exclusionred}{$(1225,408,83,162)$}&48&$-41/204$&$27/272$&$E_s$&$-82$&\textcolor{exclusionred}{\textbf{478}}&478&478&478&478\\*
+\textcolor{exclusionred}{$(1225,816,569,492)$}&48&$-41/204$&$27/272$&$E_r$&$81$&\textcolor{exclusionred}{\textbf{478}}&478&478&478&478\\[1.2pt]
+\textcolor{exclusionred}{$(1225,456,39,247)$}&8&$-11/24$&$13/48$&$E_s$&$-209$&\textcolor{exclusionred}{\textbf{31}}&27&27&27&27\\*
+\textcolor{exclusionred}{$(1225,768,558,352)$}&8&$-11/24$&$13/48$&$E_r$&$208$&\textcolor{exclusionred}{\textbf{31}}&27&27&27&27\\[1.2pt]
+\textcolor{exclusionred}{$(1225,576,206,328)$}&24&$-31/144$&$41/216$&$E_s$&$-124$&\textcolor{exclusionred}{\textbf{278}}&275&275&275&275\\*
+\textcolor{exclusionred}{$(1225,648,399,279)$}&24&$-31/144$&$41/216$&$E_r$&$123$&\textcolor{exclusionred}{\textbf{278}}&275&275&275&275\\[1.2pt]
+\textcolor{exclusionred}{$(1225,576,314,232)$}&48&$-29/216$&$43/288$&$E_r$&$86$&\textcolor{exclusionred}{\textbf{1179}}&1177&1176&1176&1175\\*
+\textcolor{exclusionred}{$(1225,648,303,387)$}&48&$-29/216$&$43/288$&$E_s$&$-87$&\textcolor{exclusionred}{\textbf{1179}}&1177&1176&1176&1175\\[1.2pt]
+\textcolor{exclusionred}{$(1248,430,258,90)$}&12&$-9/43$&$17/43$&$E_r$&$170$&\textcolor{exclusionred}{\textbf{85}}&60&60&60&55\\*
+\textcolor{exclusionred}{$(1248,817,476,646)$}&12&$-9/43$&$17/43$&$E_s$&$-171$&\textcolor{exclusionred}{\textbf{85}}&60&60&60&55\\[1.2pt]
+\textcolor{exclusionred}{$(1275,364,63,120)$}&84&$-61/364$&$6/91$&$E_s$&$-61$&\textcolor{exclusionred}{\textbf{872}}&872&872&872&872\\*
+\textcolor{exclusionred}{$(1275,910,665,610)$}&84&$-61/364$&$6/91$&$E_r$&$60$&\textcolor{exclusionred}{\textbf{872}}&872&872&872&872\\[1.2pt]
+\textcolor{exclusionred}{$(1275,378,57,135)$}&50&$-3/14$&$5/56$&$E_s$&$-81$&\textcolor{exclusionred}{\textbf{404}}&404&404&404&404\\*
+\textcolor{exclusionred}{$(1275,896,652,576)$}&50&$-3/14$&$5/56$&$E_r$&$80$&\textcolor{exclusionred}{\textbf{404}}&404&404&404&404\\[1.2pt]
+\textcolor{exclusionred}{$(1288,312,36,88)$}&91&$-7/39$&$11/195$&$E_s$&$-56$&\textcolor{exclusionred}{\textbf{783}}&783&783&783&783\\*
+\textcolor{exclusionred}{$(1288,975,750,700)$}&91&$-7/39$&$11/195$&$E_r$&$55$&\textcolor{exclusionred}{\textbf{783}}&783&783&783&783\\[1.2pt]
+\textcolor{exclusionred}{$(1296,420,94,156)$}&80&$-11/70$&$13/175$&$E_s$&$-66$&\textcolor{exclusionred}{\textbf{1015}}&1015&1015&1015&1015\\*
+\textcolor{exclusionred}{$(1296,875,610,550)$}&80&$-11/70$&$13/175$&$E_r$&$65$&\textcolor{exclusionred}{\textbf{1015}}&1015&1015&1015&1015\\[1.2pt]
+\textcolor{exclusionred}{$(1296,434,64,186)$}&24&$-2/7$&$1/7$&$E_s$&$-124$&\textcolor{exclusionred}{\textbf{162}}&162&162&162&162\\*
+\textcolor{exclusionred}{$(1296,861,612,492)$}&24&$-2/7$&$1/7$&$E_r$&$123$&\textcolor{exclusionred}{\textbf{162}}&162&162&162&162\\[1.2pt]
+\textcolor{exclusionred}{$(1296,435,90,174)$}&48&$-1/5$&$1/10$&$E_s$&$-87$&\textcolor{exclusionred}{\textbf{486}}&486&486&486&486\\*
+\textcolor{exclusionred}{$(1296,860,598,516)$}&48&$-1/5$&$1/10$&$E_r$&$86$&\textcolor{exclusionred}{\textbf{486}}&486&486&486&486\\[1.2pt]
+\textcolor{exclusionred}{$(1296,481,40,260)$}&8&$-17/37$&$10/37$&$E_s$&$-221$&\textcolor{exclusionred}{\textbf{31}}&27&27&27&27\\*
+\textcolor{exclusionred}{$(1296,814,592,374)$}&8&$-17/37$&$10/37$&$E_r$&$220$&\textcolor{exclusionred}{\textbf{31}}&27&27&27&27\\[1.2pt]
+\end{longtable}
+\endgroup
+
+% End brouwer_appendix.tex
+\section*{Declaration of generative AI and AI-assisted technologies in the writing process}
+
+We obtained the four nonexistence results of Theorem~\ref{thm:nonexistence} in
+April 2026, before we used AI for coding. We began in MATLAB and then tried
+Python. Persistent numerical difficulties led us several times to consider
+abandoning the search. We ultimately obtained the exclusions by adapting the code
+of de Laat et al.\ \cite{dLCdOV22} by hand in Julia, using Nemo and the finite-label
+weights of Kao and Yu \cite{KY22}. On a 2019 Mac Pro, the runs took about two
+minutes per parameter set at the five-point level and thirty minutes at the
+six-point level.
+
+We later used OpenAI's GPT models to help write and debug a more compact and
+efficient Python implementation. It reproduced all four exclusions in the framework
+of de Laat et al.\ and formed the computational basis of the first version of this
+paper. With GPT coding assistance, we then implemented the present
+configuration-count formulation and recomputed the bounds for all twelve candidates
+in Table~\ref{tab:main-bounds}.
+
+We set the mathematical direction and developed the principal proof strategies.
+The three-point analysis grew out of the approach of Okuda and Yu \cite{OY16}.
+For Theorem~\ref{thm:exact-three}, we drew on a proof strategy suggested by GPT
+and worked out the estimates needed to control all Gegenbauer degrees. Our use of
+OpenAI's GPT models, including GPT-6, also extended to double-checking calculations
+and arguments and revising the exposition. We reviewed the code, arguments and text
+and take responsibility for the content of the paper.
+
+% Begin references.tex
+\begin{thebibliography}{99}
+\raggedright\small
+\interlinepenalty=10000
+\setlength{\itemsep}{1.5pt}\setlength{\parskip}{0pt}\setlength{\parsep}{0pt}
+\bibitem{AVDB18}
+A. Agrawal, R. Verschueren, S. Diamond, and S. Boyd,
+\href{https://doi.org/10.1080/23307706.2017.1397554}{A rewriting system for convex optimization problems},
+\emph{Journal of Control and Decision} \textbf{5} (2018), 42--60.
+
+\bibitem{BV08}
+C. Bachoc and F. Vallentin, \href{https://doi.org/10.1090/S0894-0347-07-00589-9}{New upper bounds for kissing numbers from
+semidefinite programming}, \emph{Journal of the American Mathematical
+Society} \textbf{21} (2008), 909--924.
+
+\bibitem{BY13}
+A. Barg and W.-H. Yu, \href{https://doi.org/10.1080/10586458.2013.767725}{New bounds for spherical two-distance sets},
+\emph{Experimental Mathematics} \textbf{22} (2013), 187--194.
+
+\bibitem{BY14}
+A. Barg and W.-H. Yu, New bounds for equiangular lines, in \emph{Discrete Geometry and Algebraic
+Combinatorics}, \emph{Contemporary Mathematics} \textbf{625} (2014), 111--121.
+\href{https://arxiv.org/abs/1311.3219}{arXiv:1311.3219}.
+
+\bibitem{B14}
+A. Bondarenko, \href{https://doi.org/10.1007/s00454-014-9579-4}{On Borsuk's conjecture for two-distance sets},
+\emph{Discrete \& Computational Geometry} \textbf{51} (2014), 509--515.
+
+\bibitem{BMPRV18}
+A. Bondarenko, A. Mellit, A. Prymak, D. Radchenko, and M. Viazovska,
+\href{https://doi.org/10.1007/978-3-319-72456-0_7}{There is no strongly regular graph with parameters $(460,153,32,60)$},
+in \emph{Contemporary Computational Mathematics}, Springer, 2018, 131--134.
+
+\bibitem{BPR17}
+A. V. Bondarenko, A. Prymak, and D. Radchenko,
+\href{https://doi.org/10.1016/j.laa.2017.03.033}{Non-existence of $(76,30,8,14)$ strongly regular graph},
+\emph{Linear Algebra and its Applications} \textbf{527} (2017), 53--72.
+
+\bibitem{B26}
+A. E. Brouwer, \emph{Parameters of Strongly Regular Graphs}, online
+tables. \url{https://aeb.win.tue.nl/graphs/srg/srgtab.html}.
+Accessed 28 November 2026. The authors retained the table snapshot used
+for the appendix counts and exclusions.
+
+\bibitem{BvM22}
+A. E. Brouwer and H. Van Maldeghem,
+\href{https://doi.org/10.1017/9781009057226}{\emph{Strongly Regular Graphs}},
+Encyclopedia of Mathematics and its Applications 182, Cambridge University Press, 2022.
+
+\bibitem{CKLY22}
+M.-Y. Cao, J. H. Koolen, Y.-C. R. Lin, and W.-H. Yu,
+\href{https://doi.org/10.1016/j.jcta.2021.105538}{The Lemmens--Seidel conjecture and forbidden subgraphs},
+\emph{Journal of Combinatorial Theory, Series A} \textbf{185} (2022), Article 105538.
+
+\bibitem{CDL24}
+H. Cohn, D. de Laat, and N. Leijenhorst, Optimality of spherical codes via exact
+semidefinite programming bounds, \href{https://arxiv.org/abs/2403.16874}{arXiv:2403.16874}, 2024.
+
+\bibitem{dLCdMK23}
+D. de Laat, F. Caluza Machado, and W. de Muinck Keizer, The Lasserre hierarchy for
+equiangular lines with a fixed angle, \href{https://arxiv.org/abs/2211.16471v3}{arXiv:2211.16471v3}, 2023.
+
+\bibitem{dLCdOV22}
+D. de Laat, F. Caluza Machado, F. M. de Oliveira Filho, and F. Vallentin,
+\href{https://doi.org/10.1007/s10107-021-01638-x}{$k$-Point semidefinite programming bounds for equiangular lines},
+\emph{Mathematical Programming} \textbf{194} (2022), 533--567.
+
+\bibitem{DGS77}
+P. Delsarte, J. M. Goethals, and J. J. Seidel,
+\href{https://doi.org/10.1007/BF03187604}{Spherical codes and designs}, \emph{Geometriae Dedicata} \textbf{6}
+(1977), 363--388.
+
+\bibitem{DB16}
+S. Diamond and S. Boyd, \href{https://www.jmlr.org/papers/v17/15-408.html}{CVXPY: a Python-embedded modeling language for
+convex optimization}, \emph{Journal of Machine Learning Research}
+\textbf{17} (2016), no.~83, 1--5.
+
+\bibitem{GC24}
+P. J. Goulart and Y. Chen, Clarabel: an interior-point solver for conic
+programs with quadratic objectives, \href{https://arxiv.org/abs/2405.12762}{arXiv:2405.12762}, 2024.
+
+\bibitem{H20}
+C. R. Harris et al., \href{https://doi.org/10.1038/s41586-020-2649-2}{Array programming with NumPy},
+\emph{Nature} \textbf{585} (2020), 357--362.
+
+\bibitem{JTTYZ23}
+Z. Jiang, J. Tidor, Y. Yao, S. Zhang, and Y. Zhao,
+\href{https://doi.org/10.1007/s00493-023-00002-1}{Spherical two-distance sets and eigenvalues of signed graphs},
+\emph{Combinatorica} \textbf{43} (2023), 203--232.
+
+\bibitem{KY22}
+W.-J. Kao and W.-H. Yu, Four-point semidefinite bound for equiangular lines,
+\href{https://arxiv.org/abs/2203.05828v1}{arXiv:2203.05828v1}, 2022.
+
+\bibitem{KG22}
+J. H. Koolen and B. Gebremichel, \href{https://doi.org/10.37236/10675}{There does not exist a strongly regular
+graph with parameters $(1911,270,105,27)$},
+\emph{Electronic Journal of Combinatorics} \textbf{29}(2) (2022),
+Paper P2.3.
+
+\bibitem{K15}
+K. Kov\'a\v cikov\'a, \emph{Induced Subgraphs in Strongly Regular Graphs}, PhD thesis,
+Comenius University in Bratislava, 2015. \href{https://arxiv.org/abs/1812.05353}{arXiv:1812.05353}, 2018.
+
+\bibitem{Koval288}
+A. Kova\v l,
+\href{https://doi.org/10.5281/zenodo.23263506}{There is no strongly regular graph with parameters $(288,105,52,30)$},
+preprint, Zenodo, 2026.
+
+\bibitem{Koval300}
+A. Kova\v l,
+\href{https://doi.org/10.5281/zenodo.24056552}{There is no strongly regular graph with parameters $(300,117,60,36)$},
+preprint, Zenodo, 2026.
+
+\bibitem{LRS77}
+D. G. Larman, C. A. Rogers, and J. J. Seidel,
+\href{https://doi.org/10.1112/blms/9.3.261}{On two-distance sets in Euclidean space},
+\emph{Bulletin of the London Mathematical Society} \textbf{9} (1977), 261--267.
+
+\bibitem{LWYC26}
+Z.-Q. Liao, J. Wang, W.-H. Yu, and J. Cai,
+Nonexistence of strongly regular graphs via Gegenbauer positivity and SRG counting,
+\href{https://arxiv.org/abs/2610.20259}{arXiv:2610.20259}, 2026.
+
+\bibitem{M09}
+O. R. Musin, \href{https://doi.org/10.1016/j.jcta.2008.09.003}{Spherical two-distance sets},
+\emph{Journal of Combinatorial Theory, Series A} \textbf{116} (2009), 988--995.
+
+\bibitem{M14}
+O. R. Musin, Multivariate positive definite functions on spheres,
+in \emph{Discrete Geometry and Algebraic Combinatorics},
+\emph{Contemporary Mathematics} \textbf{625} (2014), 177--190.
+\href{https://arxiv.org/abs/math/0701083v2}{arXiv:math/0701083v2}, 2008.
+Definition and theorem numbers refer to this preprint version.
+
+\bibitem{N10}
+M. Nakata, \href{https://doi.org/10.1109/CACSD.2010.5612693}{A numerical evaluation of highly accurate multiple-precision
+arithmetic version of semidefinite programming solver: SDPA-GMP, -QD and -DD},
+in \emph{2010 IEEE International Symposium on Computer-Aided Control System Design}, 29--34.
+
+\bibitem{DLMF}
+NIST Digital Library of Mathematical Functions, Chapter~18, Classical Orthogonal Polynomials.
+\url{https://dlmf.nist.gov/18}. Accessed 3 December 2026.
+
+\bibitem{N81}
+A. Neumaier, \href{https://doi.org/10.1007/BFb0092282}{New inequalities for the parameters of an association scheme},
+in \emph{Combinatorics and Graph Theory (Calcutta, 1980)}, S. B. Rao
+(ed.), Lecture Notes in Mathematics 885, Springer, 1981, 365--367.
+\href{https://arnold-neumaier.at/scan/15.pdf}{Author's manuscript}.
+
+\bibitem{OY16}
+T. Okuda and W.-H. Yu, \href{https://doi.org/10.1016/j.ejc.2015.11.003}{A new relative bound for equiangular lines and
+nonexistence of tight spherical designs of harmonic index 4},
+\emph{European Journal of Combinatorics} \textbf{53} (2016), 96--103.
+
+\bibitem{V20}
+P. Virtanen et al., \href{https://doi.org/10.1038/s41592-019-0686-2}{SciPy 1.0: fundamental algorithms for scientific
+computing in Python}, \emph{Nature Methods} \textbf{17} (2020), 261--272.
+\end{thebibliography}
+\end{document}

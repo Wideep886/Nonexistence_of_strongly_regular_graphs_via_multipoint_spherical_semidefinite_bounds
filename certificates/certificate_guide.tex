@@ -1,0 +1,268 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,array,verbatim}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={Exact certificates for four strongly regular graph exclusions},pdfauthor={Zhen-Qi Liao and Wei-Hsuan Yu}}
+\newcommand{\Aut}{\operatorname{Aut}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\code}[1]{\texttt{#1}}
+\setlength{\parskip}{4pt plus 1pt}
+\setlength{\parindent}{0pt}
+\raggedbottom
+\begin{document}
+\begin{center}
+{\LARGE Exact certificates for four strongly regular graph exclusions\par}
+\vspace{3mm}
+{\normalsize Supplement to \emph{Nonexistence of strongly regular graphs}\\
+\emph{via multipoint spherical semidefinite bounds}\par}
+\vspace{2mm} Zhen-Qi Liao and Wei-Hsuan Yu
+\end{center}
+\section*{The four certificates}
+A graph with the indicated parameters would give $v$ points in $S^{n-1}$ with
+pairwise inner products in $\{a,b\}$. Write $A(n;\{a,b\})$ for the largest size of such a set.
+In the table, $B$ is the integer upper bound certified at point level $h=6$ and Gegenbauer cutoff $d=5$.
+Each supplied dual solution has the exact objective $\alpha=B+1-2^{-20}$.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+$(v,\kappa,\lambda,\mu)$ & $n$ & $a$ & $b$ & $B$ & $v-B$ \\ \midrule
+$(351,140,73,44)$ &26&$-11/70$&$8/35$&348&3\\
+$(550,162,75,36)$ &33&$-1/9$&$7/27$&506&44\\
+$(703,182,81,35)$ &37&$-5/52$&$7/26$&592&111\\
+$(1344,221,88,26)$ &56&$-1/17$&$5/17$&1307&37\\ \bottomrule
+\end{tabular}
+\end{center}
+\textbf{Dual feasibility.}
+For each reference Gram type $H$ and degree $k$, let $Z^{H,k}$ be the supplied symmetric rational matrix.
+For each realizable Gram type $P$ on $r\le h$ points, let $C_{H,k}(P)$ be its coefficient matrix in the configuration-count formulation of the paper, and put
+\[
+ s(P)=t_r-\sum_{H,k}\tr\bigl(C_{H,k}(P)Z^{H,k}\bigr),\qquad
+ (t_1,t_2,t_r)=(\alpha-1,-1,0)\quad(r\ge3).
+\]
+The checks are $Z^{H,k}\succeq0$ and $s(P)\ge0$. Indeed, for a two-distance set $X$ the normalized counts $y_P=N_P/|X|$ satisfy $y_{P_1}=1$ and $\sum_{|P|=2}y_P=|X|-1$. Multiplying the inequalities by $y_P$ and summing gives
+\[
+ 0\le\sum_{H,k}\tr\!\left(\left[\sum_P y_PC_{H,k}(P)\right]Z^{H,k}\right)
+ \le \alpha-|X|.
+\]
+Thus $A(n;\{a,b\})\le\lfloor\alpha\rfloor=B<v$ for each of the four rows.
+
+\textbf{Run from the repository root.} The verifier uses Python's standard library. The first command checks all four six-point certificates and both five-point certificates. The second selects the explicit five-point certificate printed on pages~\pageref{sec:five}--\pageref{sec:rankb}.
+\begin{verbatim}
+python3 certificates/verify.py --all
+python3 certificates/verify.py --order 550 --level 5
+\end{verbatim}
+The dense rational matrices for the four main cases are in
+\code{certificates/data/}\allowbreak\code{\ensuremath{v}\_h6.json.gz}, with $v=351,550,703,1344$.
+The five-point companions are \code{550\_h5.json} and \code{703\_h5.json.gz} in the same directory. Their integer bounds are $546$ and $662$, respectively.
+\newpage
+\section*{Inside the six-point checks}
+For a nonempty $m$-point reference, the coordinates are the lexicographically ordered profiles in $\{a,b\}^{m}$ with $a<b$. Degree zero has an additional leading coordinate $\star$. The empty reference has one coordinate in every degree.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Reference size $m$ & 0&1&2&3&4\\ \midrule
+Reference types &1&1&2&4&11\\
+Block order at $k=0$ &1&3&5&9&17\\
+Block order at $1\le k\le5$ &1&2&4&8&16\\ \bottomrule
+\end{tabular}
+\end{center}
+This gives $6(1+1+2+4+11)=114$ blocks in each six-point certificate. The verifier generates the rows from the input $(n,a,b)$ by enumerating Gram types. There are $1+2+4+11+34+156=208$ rows, including singular positive semidefinite Gram types. Symmetric elimination checks each block over $\mathbb Q$. At each positive pivot it takes the Schur complement. At a zero pivot, the remaining entries in that pivot row must vanish.
+
+\textbf{An explicit six-point inequality for each graph.}
+Take $P$ with every inner product equal to $b$. Only the four-point reference $H$ with all its off-diagonal entries equal to $b$ can contribute. Each of its $6\cdot5\cdot4\cdot3$ ordered embeddings leaves two points with the same profile $u=(b,b,b,b)$. The two orders of this pair cancel the remaining factor in $|\Aut(P)|=6!$. For $G_H=(1-b)I+bJ$ put
+\[
+ \sigma=1-u^\top G_H^{-1}u=\frac{(1-b)(1+4b)}{1+3b},\qquad
+ \eta=\frac{b-u^\top G_H^{-1}u}{\sigma}=\frac b{1+4b}.
+\]
+Writing $g_k^{(q)}$ for the normalized Gegenbauer polynomial in dimension $q$, the row slack is
+\[
+  s(P)=-\sum_{k=0}^{5}\sigma^k g_k^{(n-4)}(\eta)\, z_{uu}^{H,k}.
+\]
+These values are rational. To compute $g_k^{(q)}(t)$, start with $g_0=1$, $g_1=t$ and iterate $(k+q-2)g_{k+1}=(2k+q-2)tg_k-kg_{k-1}$ for $k\ge1$.
+In each file the last six matrices correspond to this $H$, in degree order. In each of them $z_{uu}^{H,k}$ is the last diagonal entry. The table gives rational lower bounds on this row and on the smallest slack among all $208$ rows. Each bound follows by exact comparison.
+\begin{center}
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+$v$&$n-4$&$\eta$&$\sigma$& $s(P)$ exceeds&$\min_{P'}s(P')$ exceeds\\ \midrule
+351&22&$8/67$&$1809/2065$&$8\cdot 10^{-13}$&$8\cdot 10^{-14}$\\
+550&29&$7/55$&$275/324$&$5\cdot 10^{-12}$&$7\cdot 10^{-15}$\\
+703&33&$7/54$&$513/611$&$6\cdot 10^{-13}$&$10^{-16}$\\
+1344&52&$5/37$&$111/136$&$2\cdot 10^{-14}$&$2\cdot 10^{-19}$\\
+\bottomrule\end{tabular}
+\end{center}
+The minimum is attained on a six-point row for each certificate. Encode $a$ by $0$ and $b$ by $1$. Read the upper triangle row by row and take the smallest binary integer over all vertex orderings. The minimizing masks are $1184,0,0,0$ in order of increasing $v$.
+
+\newpage
+\section*{A five-point certificate in full}\label{sec:five}
+For the 550-vertex graph, Appendix~A.1 of the paper also gives the smaller model
+$(n,a,b,h,d)=(33,-1/9,7/27,5,5)$. In this certificate $\alpha=54699/100$, and all six empty-reference blocks equal $[10^{-7}]$. There are $48$ blocks, $52$ coefficient inequalities and $1{,}058$ scalar unknowns, including $\alpha$.
+
+Pages~\pageref{sec:ranka}--\pageref{sec:rankb} give every nonempty-reference block as a sum of rank-one terms with positive coefficients.
+The first term has $H=[1]$, $k=0$, and coordinate order $(\star,a,b)$. It gives the full matrix
+\[
+ Z^{[1],0}=\frac{3937214}{10^{12}}
+ \begin{pmatrix}
+   138674176&-200192&-376832\\
+   -200192&289&544\\
+   -376832&544&1024
+ \end{pmatrix}.
+\]
+For the one-point configuration, the slack is consequently
+\[
+ \frac{54699}{100}-1-\frac{6}{10^{7}}
+       -\frac{3937214\cdot138674176}{10^{12}}
+       =\frac{1440849}{15625000000}>0.
+\]
+For a five-point configuration $P$ with every off-diagonal entry equal to $b$, take $H$ with upper triangle $(b,b,b)$ and $u=(b,b,b)$. There are $60$ ordered embeddings and $|\Aut(P)|=120$. As on the preceding page, the two orders of the exterior pair give one kernel coefficient in each degree. The three contributing degrees are shown below.
+\begin{center}
+\begin{tabular}{@{}rrr@{}}\toprule
+$k$ & $Q_k^{33,3}(H;u,u,b)$ & $z_{uu}^{H,k}$\\ \midrule
+0 & $1$ & $3702790261779/12500000000000000000$\\
+1 & $140/1107$ & $1825197759/25000000000000000$\\
+2 & $-111200/11846007$ & $6508197/200000000000$\\ \bottomrule
+\end{tabular}
+\end{center}
+The negative of the sum of the three products is the slack
+\[
+  s(P)=\frac{165433788889283}{16452787500000000000000000}>0 .
+\]
+The minimum slacks for the remaining checks can be bounded by grouping rows by size. For this certificate, rational comparison gives the following strict lower bounds.
+\begin{center}
+\begin{tabular}{@{}lrrrrr@{}}\toprule
+Order of $P$ &1&2&3&4&5\\ \midrule
+Rows &1&2&4&11&34\\
+Minimum slack exceeds &$9\cdot10^{-5}$&$3\cdot10^{-7}$&$9\cdot10^{-10}$&$6\cdot10^{-12}$&$5\cdot10^{-14}$\\ \bottomrule
+\end{tabular}
+\end{center}
+Thus all $52$ inequalities hold and $A(33;\{-1/9,7/27\})\le546<550$.
+The companion five-point file for the 703-vertex case uses $\alpha=663-2^{-20}$ and gives $A(37;\{-5/52,7/26\})\le662<703$.
+
+\newpage
+\section*{Rank-one data for the 550-vertex certificate}\label{sec:ranka}
+For each term $(c,r,w)$ in the tables, let $P_\pi$ permute the label coordinates with $\pi\in\Aut(H)$ and fix $\star$ in degree zero. Form
+\[
+ Z^{H,k}=\sum_{(c,r,w)\text{ at }(H,k)}
+             c\,10^{-r}\sum_{\pi\in\Aut(H)}(P_\pi w)(P_\pi w)^\top.
+\]
+An empty sum gives the zero matrix. Together with the empty-reference scalars on page~\pageref{sec:five}, these tables specify all $48$ matrices. The symbol $[1]$ denotes the singleton Gram matrix. The other reference labels show the strict upper triangle in row order. Within $w$ the order is $\star$ (at $k=0$), then the profiles $a\cdots a,\ldots,b\cdots b$. An empty cell in the $H$ or $k$ column repeats the entry immediately above it.
+\begin{center}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrl@{}}\toprule
+$H$ & $k$ & $c$ & $r$ & $w^\top$ \\ \midrule
+$[1]$&0&3937214&12&$(11776,-17,-32)$\\
+\addlinespace[2pt]
+$(a)$&0&7213806&16&$(19968,-25,-46,-46,-50)$\\
+\addlinespace[2pt]
+$(b)$&0&1070885&13&$(2560,-3,-6,-6,-8)$\\
+&&1667957&14&$(4096,-5,-9,-9,-13)$\\
+\addlinespace[2pt]
+$(a,a,a)$&0&7415312&18&$(0,3,-4,-4,10,-4,10,10,-64)$\\
+&&2030578&18&$(7,-20,29,29,-79,29,-79,-79,500)$\\
+&&1285159&18&$(9,-20,29,29,-79,29,-79,-79,500)$\\
+&&5328109&18&$(3072,-5,-5,-5,-8,-5,-8,-8,-5)$\\
+&1&421118&16&$(15,-38,-38,101,-38,101,101,-500)$\\
+&2&1707508&16&$(5,26,26,1,26,1,1,-64)$\\
+\addlinespace[2pt]
+$(a,a,b)$&0&3600252&14&$(0,0,2,-2,0,0,-3,3,0)$\\
+&&494572&14&$(0,0,7,-7,0,0,-10,10,0)$\\
+&&3296262&19&$(0,25,-2,-2,-20,-39,-17,-17,100)$\\
+&&6691611&18&$(4704,46,-14,-14,-53,-90,-47,-47,200)$\\
+&&5603451&17&$(6144,-12,-13,-13,-11,-4,-13,-13,-32)$\\
+&1&1656836&16&$(8,-21,-21,20,-6,60,60,-100)$\\
+&&2463648&16&$(17,-41,-41,40,-12,121,121,-200)$\\
+&&9771931&17&$(42,-103,-103,99,-31,302,302,-500)$\\
+&2&388077&14&$(1,-3,-3,-32,-27,31,31,50)$\\
+&&2246784&17&$(11,-31,-31,-321,-271,310,310,500)$\\
+\bottomrule\end{tabular}
+\end{center}
+
+\newpage
+\section*{Rank-one data for the three-point references $(a,b,b)$ and $(b,b,b)$}\label{sec:rankb}
+The same coordinate convention and orbit sum apply. Each term in the last column is an integer vector of length $9$ when $k=0$ and length $8$ otherwise.
+\begin{center}
+\small\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrrrl@{}}\toprule
+$H$ & $k$ & $c$ & $r$ & $w^\top$ \\ \midrule
+$(a,b,b)$&0&9038904&15&$(0,0,0,1,2,-1,-2,0,0)$\\
+&&4632198&17&$(0,0,0,7,12,-7,-12,0,0)$\\
+&&4622134&17&$(1,10,53,-9,-39,-9,-39,200,-28)$\\
+&&1166597&16&$(512,1,0,-2,-5,-2,-5,13,-2)$\\
+&&1529145&17&$(858,27,186,-49,-87,-49,-87,500,-77)$\\
+&&2058417&15&$(1024,0,-1,-4,-3,-4,-3,-1,-2)$\\
+&&1287193&17&$(1384,0,-200,93,-103,93,-103,189,-1)$\\
+&&4019452&18&$(1408,-1,-8,-3,-3,-3,-3,-12,-1)$\\
+&&6556862&17&$(7296,-4,-44,-17,-15,-17,-15,-64,-3)$\\
+&&2053985&18&$(8000,-12,-437,159,-156,159,-156,89,23)$\\
+&&3262653&18&$(11808,-27,-195,-2,48,-2,48,-500,52)$\\
+&1&422365&14&$(4,9,-11,11,-11,11,20,-9)$\\
+&&1044928&15&$(9,45,4,-9,4,-9,-100,-4)$\\
+&&3624855&16&$(17,24,-71,73,-71,73,200,-50)$\\
+&&337531&15&$(39,94,-110,107,-110,107,200,-86)$\\
+&&2988203&17&$(44,227,19,-45,19,-45,-500,-21)$\\
+&&7871086&17&$(54,200,-71,54,-71,54,-138,-76)$\\
+&2&3782855&15&$(6,-100,15,66,15,66,-100,-84)$\\
+&&1768117&15&$(15,-30,-7,11,-7,11,16,32)$\\
+&&204901&17&$(99,-200,-42,80,-42,80,94,196)$\\
+&&488708&18&$(240,-461,-106,178,-106,178,256,500)$\\
+\addlinespace[2pt]
+$(b,b,b)$&0&3949427&17&$(0,0,2,2,1,2,1,1,-8)$\\
+&&8584166&18&$(192,-1,18,18,5,18,5,5,-64)$\\
+&&1773394&17&$(5120,-4,-12,-12,-16,-12,-16,-16,-13)$\\
+&&41445&16&$(8192,-7,-19,-19,-25,-19,-25,-25,-21)$\\
+&&6386128&18&$(8192,-7,-19,-19,-25,-19,-25,-25,-20)$\\
+&&1803047&20&$(16000,-18,69,69,-18,69,-18,-18,-406)$\\
+&&7544657&19&$(16384,-14,-38,-38,-51,-38,-51,-51,-42)$\\
+&1&1680623&14&$(0,0,5,6,-5,-6,0,0)$\\
+&&7373019&16&$(0,0,21,25,-21,-25,0,0)$\\
+&&1117354&17&$(62,130,130,-250,130,-250,-250,33)$\\
+&2&2169399&15&$(13,9,9,-28,9,-28,-28,50)$\\
+\bottomrule\end{tabular}
+\end{center}
+\newpage
+\section*{Checking the four certificates in Python}
+The following listing expands the two tests on page~1. Save it in the repository root as
+\code{check\_four.py} and run \code{python3 check\_four.py}. The function \code{model}
+constructs the upper-triangular trace coefficients from the Gram types, with the
+two symmetric off-diagonal contributions already included. The input matrices
+are the four dense six-point witnesses distributed with this supplement.
+\begingroup\small
+\begin{verbatim}
+from fractions import Fraction as Q
+from pathlib import Path
+from certificates.ly_nf import model, psd_rank, read_json
+
+cases = [(351, 26, "-11/70", "8/35", 348),
+         (550, 33, "-1/9", "7/27", 506),
+         (703, 37, "-5/52", "7/26", 592),
+         (1344, 56, "-1/17", "5/17", 1307)]
+
+for v, n, a, b, bound in cases:
+    path = Path("certificates/data") / f"{v}_h6.json.gz"
+    cert = read_json(path)
+    assert tuple(cert[k] for k in ("n", "a", "b", "h", "d")) == (
+        n, a, b, 6, 5)
+    specs, rows = model(n, a, b, 6, 5)
+    alpha = Q(cert["alpha"])
+    Z = [[[Q(x) for x in row] for row in M] for M in cert["blocks"]]
+    assert len(specs) == len(Z) == 114 and len(rows) == 208
+    for spec, M in zip(specs, Z):
+        size = spec[-1]
+        assert len(M) == size and all(len(row) == size for row in M)
+        assert all(M[i][j] == M[j][i]
+                   for i in range(size) for j in range(i))
+        assert psd_rank(M) is not None
+    for r, mask, terms in rows:
+        rhs = alpha - 1 if r == 1 else -1 if r == 2 else 0
+        lhs = sum(c * Z[t][i][j] for (t, i, j), c in terms.items())
+        assert lhs <= rhs, (v, r, mask)
+    assert alpha.numerator // alpha.denominator == bound < v
+    print(v, bound)
+\end{verbatim}
+\endgroup
+The four output pairs are $(351,348)$, $(550,506)$, $(703,592)$ and $(1344,1307)$.
+To obtain exact row slacks and block ranks from the maintained verifier, run
+\begin{verbatim}
+python3 certificates/verify.py --all --rows --report checks.json
+\end{verbatim}
+\end{document}
