@@ -6,7 +6,7 @@
 
 | 資料 | 檔案 |
 | --- | --- |
-| 修訂稿 | [PDF](paper/Liao_Yu_JCTB.pdf) · [LaTeX](paper/Liao_Yu_JCTB.tex) |
+| 修訂稿 | [PDF](paper/Nonexistence_of_strongly_regular_graphs_via_multipoint_spherical_semidefinite_bounds_v2.pdf) · [LaTeX](paper/Nonexistence_of_strongly_regular_graphs_via_multipoint_spherical_semidefinite_bounds_v2.tex) |
 | 四組排除與五點證書範例 | [證書說明 PDF](certificates/certificate_guide.pdf) · [LaTeX](certificates/certificate_guide.tex) · [精確驗證程式](certificates/verify.py) · [有理數證書](certificates/data/) |
 | 正文表 1 的十二組 Koolen–Gebremichel 候選 | [CSV](reproduction/table1.csv) · [程式輸入及界值](certificates/table1.json) |
 | 附錄 B 使用的 Brouwer 完整表，至 1,300 個頂點 | [PDF](reproduction/brouwer_h2_h6.pdf) · [CSV](reproduction/brouwer_h2_h6.csv) · [表格範圍與欄位說明](reproduction/README.md) |
