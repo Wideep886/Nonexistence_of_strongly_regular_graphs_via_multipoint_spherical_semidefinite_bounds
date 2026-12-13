@@ -8,6 +8,7 @@
 | --- | --- |
 | 修訂稿 | [PDF](paper/Nonexistence_of_strongly_regular_graphs_via_multipoint_spherical_semidefinite_bounds_v2.pdf) · [LaTeX](paper/Nonexistence_of_strongly_regular_graphs_via_multipoint_spherical_semidefinite_bounds_v2.tex) |
 | 四組排除與五點證書範例 | [證書說明 PDF](certificates/certificate_guide.pdf) · [LaTeX](certificates/certificate_guide.tex) · [精確驗證程式](certificates/verify.py) · [有理數證書](certificates/data/) |
+| 定理 1 的四份六點證書 | [完整矩陣與不等式餘量（PDF，214 頁）](certificates/Four_six_point_certificates_v2.pdf) · [獨立驗證程式](certificates/verify_independent.py) |
 | 正文表 1 的十二組 Koolen–Gebremichel 候選 | [CSV](reproduction/table1.csv) · [程式輸入及界值](certificates/table1.json) |
 | 附錄 B 使用的 Brouwer 完整表，至 1,300 個頂點 | [PDF](reproduction/brouwer_h2_h6.pdf) · [CSV](reproduction/brouwer_h2_h6.csv) · [表格範圍與欄位說明](reproduction/README.md) · [逐列證書與驗證](reproduction/brouwer_witnesses/) |
 | 2026 年 9 月 29 日的 arXiv 首版 | [原稿 PDF](arxiv_v1/paper/2609.37901v1.pdf) · [首版程式與驗證說明](arxiv_v1/README_zh-TW.md) · [封存來源](arxiv_v1/ARCHIVE.md) |
@@ -31,7 +32,9 @@ $$
 
 ## 精確驗證
 
-從專案根目錄執行下列指令。已保存的證書只需 Python 3 標準函式庫即可驗證。
+每份六點證書列出 114 個對偶矩陣和 208 條係數不等式的精確餘量。完整表格的第 1 頁列出各組參數的頁碼，第 2 頁說明索引並示範一條不等式的驗算。
+
+請使用 Python 3.9 或更新版本，從專案根目錄執行下列指令。驗證已保存的證書只需 Python 標準函式庫。
 
 ```sh
 python3 certificates/verify.py --all

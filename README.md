@@ -2,12 +2,13 @@
 
 Zhen-Qi Liao and Wei-Hsuan Yu · [繁體中文](README_zh-TW.md)
 
-Theorem 1 excludes four strongly regular graphs by bounding the cardinality of their spherical embeddings. The current paper, its verification guide, and the complete parameter tables are available here.
+Theorem 1 rules out four parameter sets for strongly regular graphs by bounding the size of their spherical embeddings. The current paper, its verification guide, and the complete parameter tables are available here.
 
 | Material | Files |
 | --- | --- |
 | Revised paper | [PDF](paper/Nonexistence_of_strongly_regular_graphs_via_multipoint_spherical_semidefinite_bounds_v2.pdf) · [LaTeX](paper/Nonexistence_of_strongly_regular_graphs_via_multipoint_spherical_semidefinite_bounds_v2.tex) |
 | The four exclusions and the worked five-point example | [Certificate guide (PDF)](certificates/certificate_guide.pdf) · [LaTeX](certificates/certificate_guide.tex) · [exact verifier](certificates/verify.py) · [rational witnesses](certificates/data/) |
+| Four six-point certificates for Theorem 1 | [Complete matrices and slacks (PDF, 214 pages)](certificates/Four_six_point_certificates_v2.pdf) · [independent verifier](certificates/verify_independent.py) |
 | The twelve Koolen–Gebremichel candidates in Table 1 | [Table (CSV)](reproduction/table1.csv) · [inputs and bounds (JSON)](certificates/table1.json) |
 | Full Brouwer table used in Appendix B, through 1,300 vertices | [Table (PDF)](reproduction/brouwer_h2_h6.pdf) · [table (CSV)](reproduction/brouwer_h2_h6.csv) · [scope and column definitions](reproduction/README.md) · [exact witnesses and verification](reproduction/brouwer_witnesses/) |
 | First arXiv version, 29 September 2026 | [Original paper](arxiv_v1/paper/2609.37901v1.pdf) · [original code and verification instructions](arxiv_v1/README.md) · [archive provenance](arxiv_v1/ARCHIVE.md) |
@@ -31,7 +32,9 @@ Counting embeddings of the reference inside each configuration gives the coeffic
 
 ## Verify the certificates
 
-Run these commands from the repository root. Checking saved witnesses uses only the Python 3 standard library.
+For each six-point certificate, the tables list all 114 dual matrices and the exact slacks of all 208 coefficient inequalities. Page 1 gives the page ranges for each case. Page 2 explains the indices and works through one inequality.
+
+Run these commands from the repository root with Python 3.9 or later. Verification of the saved witnesses uses only the standard library.
 
 ```sh
 python3 certificates/verify.py --all

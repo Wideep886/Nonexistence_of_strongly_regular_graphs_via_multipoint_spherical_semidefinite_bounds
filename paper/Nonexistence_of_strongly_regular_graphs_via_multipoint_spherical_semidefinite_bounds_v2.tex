@@ -1,4 +1,4 @@
-\documentclass[preprint,11pt,a4paper,nonatbib]{elsarticle}
+\documentclass[preprint,11pt,a4paper,nonatbib,nopreprintline]{elsarticle}
 \usepackage{geometry}\geometry{a4paper,margin=27mm}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{booktabs,array,microtype,longtable,graphicx}
@@ -24,17 +24,16 @@
 \DeclareMathOperator{\spanop}{span}
 \setlength{\emergencystretch}{2em}
 \allowdisplaybreaks[2]
-\journal{Journal of Combinatorial Theory, Series B}
 \begin{document}
 \begin{frontmatter}
 \renewcommand{\ttdefault}{\rmdefault}
 \title{Nonexistence of strongly regular graphs\\via multipoint spherical semidefinite bounds}
-\author{Zhen-Qi Liao}
+\author[ncu]{Zhen-Qi Liao}
 \ead{l0911487082@gmail.com}
-\author{Wei-Hsuan Yu\corref{cor}}
+\author[ncu]{Wei-Hsuan Yu\corref{cor}}
 \ead{whyu@math.ncu.edu.tw}
 \cortext[cor]{Corresponding author.}
-\affiliation{organization={Department of Mathematics, National Central University},
+\affiliation[ncu]{organization={Department of Mathematics, National Central University},
   addressline={300 Zhongda Road, Zhongli District}, city={Taoyuan City},
   postcode={320317}, country={Taiwan}}
 
@@ -142,6 +141,16 @@ the reduction of Koolen and Gebremichel with Theorem~\ref{thm:nonexistence}, we 
 \]
 for primitive strongly regular graphs with smallest eigenvalue $-3$ and $\mu\notin\{6,9\}$.
 
+On the line $2a=3b-1$ arising from these embeddings, how far can the three-point
+bound exceed the geometric maximum? For $b_n=(\sqrt{n-1}-1)^{-1}$ and
+$a_n=(3b_n-1)/2$, their ratio is asymptotic to $\sqrt n/3$.
+Indeed, writing $U_3^{(\infty)}$ for the bound with all Gegenbauer degrees retained,
+Corollary~\ref{cor:geometric-gap} gives
+\[
+ U_3^{(\infty)}(n;a_n,b_n)=2+\frac{(n-1)^{3/2}}{2}\quad(n\ge65),
+ \qquad A(n;\{a_n,b_n\})=\frac32n+O(1)\quad(n\to\infty).
+\]
+
 For $m\ge1$ reference points, the monomial formulation of de Laat et al.\ uses polynomials
 of total degree at most $\ell$, whereas the finite-label formulation of Kao and Yu uses arbitrary
 weights on the possible inner-product labels. The corresponding matrix orders are
@@ -175,8 +184,7 @@ and Yu \cite{OY16}, we combine a degree-zero count inequality with a weighted cu
 kernel. For the parameters in Theorem~\ref{thm:constant-cubic}, this gives an explicit
 upper bound and forces a single candidate distribution at equality.
 Theorem~\ref{thm:exact-three} gives additional conditions ensuring that this candidate
-is feasible in every degree. Corollary~\ref{cor:geometric-gap} compares the resulting
-SDP value with the geometric maximum along one family of inner products.
+is feasible in every degree.
 
 Section~\ref{sec:kernels} derives the matrix inequalities, and Section~\ref{sec:programs} presents the primal and dual
 programs. Section~\ref{sec:applications} proves the nonexistence results and develops the analytic three-point bounds. \ref{app:certificates} describes the construction and exact verification
@@ -1325,13 +1333,6 @@ Liao, Wang, Yu and Cai \cite{LWYC26}
 subsequently combined higher-point blocks with counting identities for larger
 configurations.
 
-\section*{Acknowledgments}
-
-We thank Zilin Jiang for suggesting the use of semidefinite programming to study existence
-questions for strongly regular graphs, and Jun-Zhi Huang for early discussions and help
-with the first implementation. We thank de Laat, Caluza Machado, de Oliveira Filho and
-Vallentin for making their code available~\cite{dLCdOV22}.
-
 \appendix
 \section{Five-point certificates and exact verification}\label{app:certificates}
 % Begin certificate_appendix.tex
@@ -1376,7 +1377,8 @@ positive semidefinite blocks including the scalars, and $1{,}058$ scalar
 unknowns when each upper-triangular entry and $\alpha$ are counted once.
 
 There are $1+2+4+11+34=52$ coefficient inequalities, one for each
-configuration $P\in\mathcal P_5$. The supplementary certificate guide gives a rational rank-one expansion for
+configuration $P\in\mathcal P_5$. The certificate guide in the repository listed in
+\ref{sec:verification} gives a rational rank-one expansion for
 each block of this five-point certificate and reports the check of all $52$
 inequalities. The accompanying Python verifier reconstructs their coefficients
 from the embedding data. The resulting bound is
@@ -1448,11 +1450,13 @@ It takes a Schur complement at a positive pivot and requires the remaining
 pivot row to vanish at a zero pivot. A negative pivot fails the test.
 
 \paragraph{Code and data availability}
-The repository contains the exact witnesses for Table~\ref{tab:main-bounds},
-the verification code and a guide to the four exclusions in \texttt{certificates/}.
+The \texttt{certificates/} directory contains the rational witnesses for
+Table~\ref{tab:main-bounds}, the verification code, a guide to the five-point
+example and the complete matrices and slacks for the four six-point
+certificates used to prove Theorem~\ref{thm:nonexistence}.
 The full Brouwer table and its witnesses are in \texttt{reproduction/}.
-The first manuscript and its computational supplement are archived in
-\texttt{arxiv\_v1/}. The repository address is
+The first version and its computational supplement are in
+\texttt{arxiv\_v1/}. The repository is available at
 {\small\urlstyle{same}\url{https://github.com/Wideep886/Nonexistence_of_strongly_regular_graphs_via_multipoint_spherical_semidefinite_bounds}}.
 
 % End certificate_appendix.tex
@@ -1833,6 +1837,17 @@ $(v,\kappa,\lambda,\mu)$&$n$&$a$&$b$&$E$&$\theta$&$2$&$3$&$4$&$5$&$6$\\
 \endgroup
 
 % End brouwer_appendix.tex
+\section*{Acknowledgments}
+
+We thank Zilin Jiang for suggesting the use of semidefinite programming to study existence
+questions for strongly regular graphs, and Jun-Zhi Huang for early discussions and help
+with the first implementation. We thank de Laat, Caluza Machado, de Oliveira Filho and
+Vallentin for making their code available~\cite{dLCdOV22}.
+
+\paragraph{Funding}
+This research did not receive any specific grant from funding agencies in the
+public, commercial, or not-for-profit sectors.
+
 \section*{Declaration of generative AI and AI-assisted technologies in the writing process}
 
 We obtained the four nonexistence results of Theorem~\ref{thm:nonexistence} in
@@ -1856,8 +1871,9 @@ The three-point analysis grew out of the approach of Okuda and Yu \cite{OY16}.
 For Theorem~\ref{thm:exact-three}, we drew on a proof strategy suggested by GPT
 and worked out the estimates needed to control all Gegenbauer degrees. Our use of
 OpenAI's GPT models, including GPT-6, also extended to double-checking calculations
-and arguments and revising the exposition. We reviewed the code, arguments and text
-and take responsibility for the content of the paper.
+and arguments and revising the exposition. We reviewed the code, arguments and text.
+We take full responsibility for the content, accuracy, originality and integrity
+of this manuscript, including all material prepared with AI assistance.
 
 % Begin references.tex
 \begin{thebibliography}{99}
